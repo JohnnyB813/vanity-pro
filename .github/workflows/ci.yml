@@ -36,7 +36,8 @@ jobs:
       - name: Install pinned Rust tools
         run: rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
       - name: Cache Rust dependencies and CI builds
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: rust-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -52,8 +53,7 @@ jobs:
         if: matrix.platform == 'windows'
         run: cargo test --profile ci --locked --lib windows_acl::tests
       - run: cargo test --profile ci --locked ${{ matrix.cargo_flags }}
-      - name: Build standard CI executables
-        run: cargo build --profile ci --locked ${{ matrix.cargo_flags }}
+      # Integration tests already build the standard CLI used by this smoke test.
       - name: Smoke test trusted local CLI
         run: python scripts/smoke_cli.py --binary target/ci/vanity${{ matrix.platform == 'windows' && '.exe' || '' }}
       - name: Check Windows CLI without GUI dependencies
@@ -102,6 +102,16 @@ jobs:
           name: vanity-${{ matrix.platform }}-x64
           path: artifacts/releases/*.zip*
           if-no-files-found: error
+      - name: Save Rust dependencies even if a later test fails
+        if: ${{ !cancelled() && steps.rust-cache.outputs.cache-hit != 'true' && steps.rust-cache.outputs.cache-primary-key != '' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git/db
+            target/debug
+            target/ci
+          key: ${{ steps.rust-cache.outputs.cache-primary-key }}
   dependencies:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

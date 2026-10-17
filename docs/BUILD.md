@@ -89,11 +89,14 @@ The source is licensed MIT; third-party dependencies retain their own license te
 CI uses pinned Rust 1.99.0, locked dependencies, formatting/clippy/tests on Windows
 and Linux, parser properties, and a RustSec audit job. Routine tests use
 `cargo test --profile ci --locked` (add `--no-default-features` on Linux).
-This profile inherits release optimization and assertion settings, disables LTO,
+This profile inherits release optimization and assertion settings, disables cross-crate LTO,
 and allows 16 codegen units so every test executable does not pay the distribution
 link cost. Standard and research checks share compiled dependencies in `target/ci`;
 production binaries remain in `target/release` and `target/cli/release`.
 CI caches Cargo downloads, CI build outputs, and the pinned audit executable.
+Compiled dependencies are saved even if a subsequent test fails.
+The standard CLI smoke test uses the executable built for the integration tests,
+avoiding a second build with a different dependency feature set.
 Superseded branch runs are cancelled. A `v*` tag or manual workflow run builds
 the full release-profile executables and triggers platform artifact packaging;
 it does not automatically publish a GitHub Release or claim

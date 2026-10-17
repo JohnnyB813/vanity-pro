@@ -367,6 +367,7 @@ mod tests {
     struct Fake {
         invalid: bool,
         zero: bool,
+        stop_after_batch: bool,
     }
     impl Compute for Fake {
         fn name(&self) -> String {
@@ -376,12 +377,17 @@ mod tests {
             Ok(())
         }
         fn run(&mut self, _: &Job, range: &Interval, cancel: &AtomicBool) -> Result<BatchResult> {
-            std::thread::sleep(Duration::from_millis(1));
+            if !self.stop_after_batch {
+                std::thread::sleep(Duration::from_millis(1));
+            }
             let n = if self.zero || cancel.load(Ordering::Relaxed) {
                 0
             } else {
                 range.count()?
             };
+            if self.stop_after_batch {
+                cancel.store(true, Ordering::Relaxed);
+            }
             Ok(BatchResult {
                 completed: n,
                 evaluated: n + u32::from(self.invalid),
@@ -401,7 +407,11 @@ mod tests {
                     strategy: SearchStrategy::EndomorphismV1,
                 },
                 workers: vec![Worker {
-                    compute: Box::new(Fake { invalid, zero }),
+                    compute: Box::new(Fake {
+                        invalid,
+                        zero,
+                        stop_after_batch: false,
+                    }),
                     cursor: WorkIndex::from_u64(1_000_000_000_000),
                     batch: 32,
                 }],
@@ -410,14 +420,25 @@ mod tests {
     }
 
     #[test]
-    fn windows_retain_nonzero_cursors_and_keep_deadline_private() {
+    fn windows_retain_nonzero_cursors_and_keep_cancellation_private() {
         let cancel = Arc::new(AtomicBool::new(false));
         let mut sampler = fake_sampler(false, false);
-        let first = sampler.sample(0.01, cancel.clone()).unwrap();
-        let second = sampler.sample(0.01, cancel.clone()).unwrap();
+        let Engine::Secp { workers, .. } = &mut sampler.engine else {
+            unreachable!()
+        };
+        workers[0].compute = Box::new(Fake {
+            invalid: false,
+            zero: false,
+            stop_after_batch: true,
+        });
+        // End each window after one complete batch, without depending on a
+        // sleeping worker waking before a short wall-clock deadline.
+        let first = sampler.sample(60.0, cancel.clone()).unwrap();
+        let second = sampler.sample(60.0, cancel.clone()).unwrap();
         assert!(!cancel.load(Ordering::Relaxed));
         assert_eq!(first.workers[0]["end"], second.workers[0]["start"]);
-        assert!(first.evaluated > 0 && second.evaluated > 0);
+        assert_eq!(first.evaluated, 32);
+        assert_eq!(second.evaluated, 32);
         assert_eq!(first.per_second, first.evaluated as f64 / first.seconds);
         assert_eq!(
             serde_json::from_value::<Sample>(serde_json::to_value(first).unwrap())
@@ -432,7 +453,7 @@ mod tests {
     fn rejects_invalid_counters_and_zero_progress() {
         for (invalid, zero) in [(true, false), (false, true)] {
             let error = fake_sampler(invalid, zero)
-                .sample(0.1, Arc::new(AtomicBool::new(false)))
+                .sample(60.0, Arc::new(AtomicBool::new(false)))
                 .unwrap_err();
             assert!(
                 error
@@ -554,8 +575,8 @@ mod tests {
         let pattern = Pattern::new(&"0".repeat(40), "").unwrap();
         let mut sampler = Sampler::new(&config, &pattern, SearchStrategy::EndomorphismV1).unwrap();
         let cancel = Arc::new(AtomicBool::new(false));
-        let first = sampler.sample(0.02, cancel.clone()).unwrap();
-        let second = sampler.sample(0.02, cancel).unwrap();
+        let first = sampler.sample(1.0, cancel.clone()).unwrap();
+        let second = sampler.sample(1.0, cancel).unwrap();
         assert!(first.evaluated > 0 && second.evaluated > 0);
         assert_eq!(first.workers[0]["end"], second.workers[0]["start"]);
         assert_eq!(first.workers[0]["effective_dispatch"], 128);
