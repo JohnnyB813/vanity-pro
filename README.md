@@ -18,6 +18,9 @@ The [desktop guide](docs/GUI.md) covers the complete graphical workflow.
 
 ## Packages
 
+Download binaries from [GitHub Releases](https://github.com/JohnnyB813/vanity-pro/releases).
+Choose the ZIP for your platform and extract all files before running the application.
+
 - **Windows desktop:** extract the complete package, then open **VanityPro.exe**. The CLI is a separate download.
 - **Windows CLI:** extract the CLI package, then run **vanity.exe** in PowerShell.
 - **Linux CLI:** extract the Linux package, then run **vanity** in a terminal.
@@ -212,6 +215,12 @@ Run the packaging command for your platform and variant. Packages and checksums
 are written to `artifacts/releases/`. The [build guide](docs/BUILD.md) explains
 archive verification. Wallets, sessions, generated reports, and local build tools
 are excluded from the source inventory and Git commit.
+
+Pushing a version tag matching `Cargo.toml`, such as `v0.4.1`, runs the complete
+checks and builds all three binary packages. After every job succeeds, Actions
+creates a **draft GitHub release** with the ZIPs, SHA256 sidecars, and usage notes.
+Review that draft and select **Publish release** to make it available to users.
+See [release instructions](docs/BUILD.md#github-releases) for the maintainer workflow.
 
 ## Project layout and documentation
 

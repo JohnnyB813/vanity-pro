@@ -492,6 +492,9 @@
       "path": "scripts/package_source.py"
     },
     {
+      "path": "scripts/release_draft.py"
+    },
+    {
       "path": "scripts/smoke_cli.py"
     },
     {
@@ -733,6 +736,9 @@
     },
     {
       "path": "tests/test_packaging.py"
+    },
+    {
+      "path": "tests/test_release_draft.py"
     },
     {
       "path": "tests/tron_fast.rs"

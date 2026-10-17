@@ -98,7 +98,51 @@ Compiled dependencies are saved even if a subsequent test fails.
 The standard CLI smoke test uses the executable built for the integration tests,
 avoiding a second build with a different dependency feature set.
 Superseded branch runs are cancelled. A `v*` tag or manual workflow run builds
-the full release-profile executables and triggers platform artifact packaging;
-it does not automatically publish a GitHub Release or claim
-cross-vendor GPU validation. Build outputs/checksums support repeatable provenance;
+the full release-profile executables and triggers platform artifact packaging.
+Version tags also create an unpublished draft release after all checks pass.
+These checks do not claim cross-vendor GPU validation. Build outputs/checksums support repeatable provenance;
 bit-for-bit reproducibility across different host toolchains is not claimed.
+
+## GitHub releases
+
+Set the package version in `Cargo.toml` and update `Cargo.lock`, the README, and
+versioned documentation as needed. Commit and push the reviewed changes first.
+Then tag that commit with exactly `v` followed by the Cargo package version:
+
+```sh
+git tag -a v0.4.1 -m "Vanity Pro 0.4.1"
+git push origin v0.4.1
+```
+
+Use the new version for subsequent releases. Actions rejects a version tag that
+differs from `Cargo.toml` before compiling. The workflow tests Windows and Linux,
+audits dependencies, builds production executables, smoke-tests the CLIs, and
+verifies package contents. Its final job downloads those same artifacts and checks
+the tag still points to the tested commit before creating a draft with:
+
+- `vanity-pro-<version>-windows-x64.zip` for the Windows desktop application.
+- `vanity-pro-<version>-windows-cli-x64.zip` for the Windows CLI.
+- `vanity-pro-<version>-linux-x64.zip` for the Linux CLI.
+- One `.sha256` sidecar per ZIP, plus release notes describing the downloads.
+
+The uploader requires the complete six-file inventory and verifies GitHub's stored
+asset sizes and SHA256 digests against the checked packages. Only this final job
+receives write permission through the temporary `GITHUB_TOKEN`; no personal access
+token is needed. Published releases are never replaced by this workflow.
+
+Open the repository's **Releases** page, review the draft notes and downloads, and
+select **Publish release** when ready. Downloads inherit repository visibility;
+a private repository's releases require repository access.
+
+If the final upload fails, rerun its failed job. A retry repairs an existing draft
+without creating another release. An unexpected asset in that draft requires review
+before retrying. After publishing, make corrections under a new version tag.
+For a full rebuild, use **Actions → Build, test and package → Run workflow** and
+select the version tag. A manual run on a branch produces workflow artifacts only.
+
+To independently check all downloaded assets from the matching trusted checkout,
+put only the three ZIPs and three sidecars in one directory and run:
+
+```sh
+python scripts/release_draft.py --tag v0.4.1 --assets path/to/downloads --verify-only
+```
