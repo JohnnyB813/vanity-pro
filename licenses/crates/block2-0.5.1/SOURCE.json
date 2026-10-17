@@ -1,0 +1,9 @@
+{
+  "package": "block2",
+  "version": "0.5.1",
+  "declared_license": "MIT",
+  "repository": "https://github.com/madsmtm/objc2",
+  "crate_vcs_commit": "4fc083f1c6d6784577e38b0ee8dbd344481e2fd2",
+  "url": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt",
+  "sha256": "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+}

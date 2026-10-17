@@ -1,0 +1,84 @@
+name: Build, test and package
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+            cargo_flags: ""
+          - os: ubuntu-24.04
+            platform: linux
+            cargo_flags: --no-default-features
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: 1.99.0
+      PROPTEST_CASES: 10000
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust tools
+        run: rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked ${{ matrix.cargo_flags }} -- -D warnings
+      - run: cargo test --release --locked ${{ matrix.cargo_flags }}
+      - name: Check research feature separately
+        run: cargo clippy --all-targets --locked ${{ matrix.cargo_flags }} --features developer-tools --target-dir target/developer -- -D warnings
+      - name: Test research feature separately
+        run: cargo test --release --locked ${{ matrix.cargo_flags }} --features developer-tools --target-dir target/developer
+      - name: Build production executables
+        run: cargo build --release --locked ${{ matrix.cargo_flags }}
+      - name: Check Windows CLI without GUI dependencies
+        if: matrix.platform == 'windows'
+        run: cargo clippy --no-default-features --bin vanity --locked -- -D warnings
+      - name: Build Windows CLI without GUI dependencies
+        if: matrix.platform == 'windows'
+        run: cargo build --release --locked --no-default-features --bin vanity --target-dir target/cli
+      - run: python -m unittest discover -s tests -p "test_*.py"
+      - run: python -O -m unittest discover -s tests -p "test_*.py"
+      - name: Smoke test trusted local CLI
+        run: python scripts/smoke_cli.py --binary target/release/vanity${{ matrix.platform == 'windows' && '.exe' || '' }}
+      - name: Smoke test Windows CLI package executable
+        if: matrix.platform == 'windows'
+        run: python scripts/smoke_cli.py --binary target/cli/release/vanity.exe
+      - name: Package production desktop or Linux CLI
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        run: python scripts/package_release.py --platform ${{ matrix.platform }}
+      - name: Package separate Windows CLI
+        if: matrix.platform == 'windows' && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+        run: python scripts/package_release.py --platform windows --variant cli --binary target/cli/release/vanity.exe
+      - name: Statically verify packaged artifacts
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        shell: python
+        run: |
+          import pathlib, subprocess, sys
+          for archive in pathlib.Path('artifacts/releases').glob('*-x64.zip'):
+              subprocess.run([sys.executable, 'scripts/verify_release.py', str(archive)], check=True)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        with:
+          name: vanity-${{ matrix.platform }}-x64
+          path: artifacts/releases/*.zip*
+          if-no-files-found: error
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.99.0 --profile minimal
+      - run: cargo +1.99.0 install cargo-audit --version 0.22.2 --locked
+      - run: cargo +1.99.0 audit

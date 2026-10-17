@@ -1,0 +1,47 @@
+{
+  "profile": {
+    "chain": "warthog",
+    "network": "mainnet",
+    "address_type": "account"
+  },
+  "provenance": {
+    "core_revision": "54403b863c2cbd47da2e1414a0362a4c8bf01a03",
+    "wart_dapp_revision": "9ecf315d5faffd18bd4b974e777be6205f68f29a",
+    "wart_dapp_utils_sha256": "4020475430e9c9e16440ea284bd63e194ca56b40eabcbfc5835777440427cba0",
+    "method": "unmodified Wart Dapp wallet_from_pkhex; published synthetic scalar sequence in validation script"
+  },
+  "vectors": [
+    {
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "751e76e8199196d454941c45d1b3a323f1433bd6ffded884"
+    },
+    {
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "06afd46bcdfd22ef94ac122aa11f241244a37ecc2db5740b"
+    },
+    {
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "7dd65592d0ab2fe0d0257d571abf032cd9db93dc781220d1"
+    },
+    {
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "5dedfbf9ea599dd4e3ca6a80b333c472fd0b3f6990bd884a"
+    },
+    {
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "9290649ba520a35912dab1733b6f098587e432efef5651ae"
+    },
+    {
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "864cccbcbd47cf92a1d64fc67a1b505405757b29930d82de"
+    },
+    {
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "d27d7223ee3fcc3f8826773fae0e49f20c0b0cc59470680c"
+    },
+    {
+      "public_key": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "adde4c73c7b9cee17da6c7b3e2b2eea1a0dcbe675de096be"
+    }
+  ]
+}

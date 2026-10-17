@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "Cargo.lock"
+    },
+    {
+      "path": "docs/COMPATIBILITY.md"
+    },
+    {
+      "path": "docs/GUI.md"
+    },
+    {
+      "path": "docs/MULTICHAIN.md"
+    },
+    {
+      "path": "docs/SECURITY.md"
+    },
+    {
+      "path": "docs/SPLIT-KEY.md"
+    },
+    {
+      "path": "docs/WARTHOG.md"
+    },
+    {
+      "path": "LICENSE"
+    },
+    {
+      "path": "licenses/1miner-MIT.txt"
+    },
+    {
+      "path": "licenses/bitcoin-bips.txt"
+    },
+    {
+      "path": "licenses/curve25519-dalek-4.1.3/LICENSE"
+    },
+    {
+      "path": "licenses/k256-0.13.4/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/optimization-provenance.json"
+    },
+    {
+      "path": "licenses/profanity-MIT.txt"
+    },
+    {
+      "path": "licenses/ripemd-0.1.3/LICENSE-APACHE"
+    },
+    {
+      "path": "licenses/ripemd-0.1.3/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/secp256k1-sys-0.11.0/COPYING"
+    },
+    {
+      "path": "licenses/sha2-0.10.9/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/tiny-sha3-MIT.txt"
+    },
+    {
+      "path": "packaging/dependencies-linux.json",
+      "kind": "public-fixture",
+      "sha256": "c9ddd8e7537eaea7934cd5dd56ee3acf357799ccf559116b559d6ca2c377531e"
+    },
+    {
+      "path": "packaging/dependencies-windows-cli.json",
+      "kind": "public-fixture",
+      "sha256": "5a90f5ddaa019b49c927112ff906ae44e6ef1a1c37088e2a86581d4e22109bd6"
+    },
+    {
+      "path": "packaging/dependencies-windows.json",
+      "kind": "public-fixture",
+      "sha256": "f90950fc238bcccd94741828f1af32bfd4f1bd1aeafa387f8e44436a2305bee0"
+    },
+    {
+      "path": "packaging/release-files.json"
+    },
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "scripts/package_inventory.py"
+    },
+    {
+      "path": "scripts/verify_release.py"
+    },
+    {
+      "path": "START-HERE.md"
+    }
+  ]
+}

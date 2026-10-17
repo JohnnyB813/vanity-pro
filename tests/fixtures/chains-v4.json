@@ -1,0 +1,786 @@
+{
+  "provenance": "scripts/chain_vectors.py; public test keys only",
+  "sdk_versions": {
+    "bip-utils": "2.12.2",
+    "coincurve": "21.0.0",
+    "pynacl": "1.6.0",
+    "stellar-sdk": "16.1.0",
+    "py-algorand-sdk": "2.12.0"
+  },
+  "vectors": [
+    {
+      "profile": {
+        "chain": "ethereum",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf"
+    },
+    {
+      "profile": {
+        "chain": "tron",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "TMVQGm1qAQYVdetCeGRRkTWYYrLXuHK2HC"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2tr"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "bc1pmfr3p9j00pfxjh0zmgp99y8zftmd3s5pmedqhyptwy6lm87hf5sspknck9"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "LVuDpNCSSj6pQ7t9Pv6d6sUkLKoqDEVUnJ"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "ltc1qw508d6qejxtdg4y5r3zarvary0c5xw7kgmn4n9"
+    },
+    {
+      "profile": {
+        "chain": "dogecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin-cash",
+        "network": "mainnet",
+        "address_type": "cashaddr"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "bitcoincash:qp63uahgrxged4z5jswyt5dn5v3lzsem6cy4spdc2h"
+    },
+    {
+      "profile": {
+        "chain": "cosmos",
+        "network": "mainnet",
+        "address_type": "account"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "cosmos1w508d6qejxtdg4y5r3zarvary0c5xw7k6ah60c"
+    },
+    {
+      "profile": {
+        "chain": "xrp",
+        "network": "mainnet",
+        "address_type": "classic"
+      },
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "rBgGZ9tc4him9KBzD8fKFiQz3fSZpaSwMH"
+    },
+    {
+      "profile": {
+        "chain": "ethereum",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+    },
+    {
+      "profile": {
+        "chain": "tron",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "TDvSsdrNM5eeXNL3czpa6AxLDHZA9nwe9K"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "1cMh228HTCiwS8ZsaakH8A8wze1JR5ZsP"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "bc1qq6hag67dl53wl99vzg42z8eyzfz2xlkvxechjp"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2tr"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "bc1pet7ep3czdu9k4wvdlz2fp5p8x2yp7t6ttyqg2c6cmh0lgeuu9lasmp9hsg"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "LKqJxEKxN7SnCEpj3ia3Z9DuAD1HNjh1hx"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "ltc1qq6hag67dl53wl99vzg42z8eyzfz2xlkvz9zn23"
+    },
+    {
+      "profile": {
+        "chain": "dogecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "D5kTEGxmas71USKAcAaJptKjq8NJc6EK8C"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin-cash",
+        "network": "mainnet",
+        "address_type": "cashaddr"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "bitcoincash:qqr2l4rteh7j9mu54sfz4gglysfyfgm7esufu9gq2x"
+    },
+    {
+      "profile": {
+        "chain": "cosmos",
+        "network": "mainnet",
+        "address_type": "account"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "cosmos1q6hag67dl53wl99vzg42z8eyzfz2xlkvsrxukv"
+    },
+    {
+      "profile": {
+        "chain": "xrp",
+        "network": "mainnet",
+        "address_type": "classic"
+      },
+      "public_key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "address": "rcM6pp3HTU5AS3Z122kH3w3AzerJRnZ1P"
+    },
+    {
+      "profile": {
+        "chain": "ethereum",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69"
+    },
+    {
+      "profile": {
+        "chain": "tron",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "TKTX96CBxr5kvhjsDHcqoiPWZageGxoTW3"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "1CUNEBjYrCn2y1SdiUMohaKUi4wpP326Lb"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "bc1q0ht9tyks4vh7p5p904t340cr9nvahy7u3re7zg"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2tr"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "bc1pgxxyvcmdncdxs06cudd5yvmwwahaesaj6n3eu7st7x4sw9hrchaqjy33gs"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "LWhKVQ3Nvs26Dp8ntcM6ybPEvHK6Y4VWZU"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "ltc1q0ht9tyks4vh7p5p904t340cr9nvahy7u4lr66c"
+    },
+    {
+      "profile": {
+        "chain": "dogecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "DGcTmSgC9cgKW1dET4MNFLV5bCg7em2Bds"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin-cash",
+        "network": "mainnet",
+        "address_type": "cashaddr"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "bitcoincash:qp7av4vj6z4jlcxsy474wx4lqvkdnkunmspyjpd5d2"
+    },
+    {
+      "profile": {
+        "chain": "cosmos",
+        "network": "mainnet",
+        "address_type": "account"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "cosmos10ht9tyks4vh7p5p904t340cr9nvahy7u8e84x9"
+    },
+    {
+      "profile": {
+        "chain": "xrp",
+        "network": "mainnet",
+        "address_type": "classic"
+      },
+      "public_key": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "address": "rU74NBjYiU8pyrSd57Mo62K75hAFPspaLb"
+    },
+    {
+      "profile": {
+        "chain": "ethereum",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "0xd41c057fd1c78805AAC12B0A94a405c0461A6FBb"
+    },
+    {
+      "profile": {
+        "chain": "tron",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "TVJjphBwXTtDTVJZUEEG9g3CWD7vLcBAS8"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "19ZewH8Kk1PDbSNdJ97FP4EiCjTRaZMZQA"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "bc1qthklh702txwafc72d2qtxv7ywt7sk0mfy3mw6y"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2tr"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "bc1pr896td3mmjl5vc57mutumgfmeet8hyzy9w6zr6hg5vhrtppevlpsp3x3nm"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "LTncCVS9pfdGrF4nUH6Yf5JUQwphhqVq54"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "ltc1qthklh702txwafc72d2qtxv7ywt7sk0mfqdp2z5"
+    },
+    {
+      "profile": {
+        "chain": "dogecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "DDhkUY4y3RHW8SZE2j6ovpQK5sBiv5gurH"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin-cash",
+        "network": "mainnet",
+        "address_type": "cashaddr"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "bitcoincash:qpw7m7leafvem48ref4gpvenc3e06zeldy70v28d52"
+    },
+    {
+      "profile": {
+        "chain": "cosmos",
+        "network": "mainnet",
+        "address_type": "account"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "cosmos1thklh702txwafc72d2qtxv7ywt7sk0mfjt997f"
+    },
+    {
+      "profile": {
+        "chain": "xrp",
+        "network": "mainnet",
+        "address_type": "classic"
+      },
+      "public_key": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+      "address": "r9ZeAH3KkrPDbS4dJ9fEPhN5UjTR2ZMZQw"
+    },
+    {
+      "profile": {
+        "chain": "ethereum",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "0xae3DfFEE97f92db0201d11CB8877C89738353bCE"
+    },
+    {
+      "profile": {
+        "chain": "tron",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "TRrWrFibJS3LmbgK4qNf1EBc2HRn22e3Su"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "1EMxdcJsfN5jwtZRVRvztDns1LgquGUTwi"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "bc1qj2gxfxa9yz34jyk6k9enkmcfskr7gvh0swacjc"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2tr"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "bc1pg59xre6gvkwfpgnuwy4ar4d5cwxj0nya5erqwgcwc0m9z5crh0usyyvdts"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "LYautpchk2KoChFafZvJAErdDZ48293frh"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "ltc1qj2gxfxa9yz34jyk6k9enkmcfskr7gvh05j8u2g"
+    },
+    {
+      "profile": {
+        "chain": "dogecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "DJW4AsFWxmz2Utk2E1vZRyxTtUR9Ep7eNr"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin-cash",
+        "network": "mainnet",
+        "address_type": "cashaddr"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "bitcoincash:qzffqeym55s2xkgjm2chxwm0pxzc0epjaud8z29ser"
+    },
+    {
+      "profile": {
+        "chain": "cosmos",
+        "network": "mainnet",
+        "address_type": "account"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "cosmos1j2gxfxa9yz34jyk6k9enkmcfskr7gvh0x5rnk4"
+    },
+    {
+      "profile": {
+        "chain": "xrp",
+        "network": "mainnet",
+        "address_type": "classic"
+      },
+      "public_key": "02fe8d1eb1bcb3432b1db5833ff5f2226d9cb5e65cee430558c18ed3a3c86ce1af",
+      "address": "rNMxdcJ1C4njAtZRVRvztD81rLgquG7TA5"
+    },
+    {
+      "profile": {
+        "chain": "ethereum",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "0x5044a80bD3eff58302e638018534BbDA8896c48A"
+    },
+    {
+      "profile": {
+        "chain": "tron",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "THHdJjkPUngpM4PdJd8Wq8Rq77CFoKHj1u"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "1DF7Yr4GKWoCXZZZXoEczo9oiokwQe8Urz"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "bc1qsexve09agl8e9gwkflr85x6s2szh27efcts6v5"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2tr"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "bc1ppf7vrwjx5e2eehfuz3dfyfepek4hlng7gypylq8jelhua8g3v92q2n9aen"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "LXU4p4N6QB3FnNFihwDvGpDZw28DU8u6Zp"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "ltc1qsexve09agl8e9gwkflr85x6s2szh27efuh275y"
+    },
+    {
+      "profile": {
+        "chain": "dogecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "DHPD66zucvhV4ZkAGPEBYZKQbwVEj8sgub"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin-cash",
+        "network": "mainnet",
+        "address_type": "cashaddr"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "bitcoincash:qzryen9uh4ruly4p6e8uv7sm2p2q2atm9y5cr4f75w"
+    },
+    {
+      "profile": {
+        "chain": "cosmos",
+        "network": "mainnet",
+        "address_type": "account"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "cosmos1sexve09agl8e9gwkflr85x6s2szh27efw3w3ge"
+    },
+    {
+      "profile": {
+        "chain": "xrp",
+        "network": "mainnet",
+        "address_type": "classic"
+      },
+      "public_key": "031b38903a43f7f114ed4500b4eac7083fdefece1cf29c63528d563446f972c180",
+      "address": "rDEfYihGKWoUXZZZXoNczo9o5okAQe37iz"
+    },
+    {
+      "profile": {
+        "chain": "ethereum",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "0xB35e9918a3eb09788f1f4b1De2A317d102C33538"
+    },
+    {
+      "profile": {
+        "chain": "tron",
+        "network": "mainnet",
+        "address_type": "eoa"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "TSKdHBaNwEPFUQ14t2Yjv81axhYzyRXpHh"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "1LByBR756Fwf3ZYmwrYHoGrUoerKwYrekv"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "bc1q6f7hyglw8lxrlzpxwul6urjf7gxqkrx9h0qape"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin",
+        "network": "mainnet",
+        "address_type": "p2tr"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "bc1p7u5qd7gcyrylgehradqyfl6dfxrm3qphj3chn3hway0xm07aql2qzv7dx2"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "LeQvSdQuAvBiJNEw7zXb5HvF1sDc484x4j"
+    },
+    {
+      "profile": {
+        "chain": "litecoin",
+        "network": "mainnet",
+        "address_type": "p2wpkh"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "ltc1q6f7hyglw8lxrlzpxwul6urjf7gxqkrx9nn6eef"
+    },
+    {
+      "profile": {
+        "chain": "dogecoin",
+        "network": "mainnet",
+        "address_type": "p2pkh"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "DQL4ig3iPfqwaZjNgSXrM325gnadAZem7G"
+    },
+    {
+      "profile": {
+        "chain": "bitcoin-cash",
+        "network": "mainnet",
+        "address_type": "cashaddr"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "bitcoincash:qrf86u3racluc0ugyemnltswf8eqczcvc57gu00vlj"
+    },
+    {
+      "profile": {
+        "chain": "cosmos",
+        "network": "mainnet",
+        "address_type": "account"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "cosmos16f7hyglw8lxrlzpxwul6urjf7gxqkrx9p47k95"
+    },
+    {
+      "profile": {
+        "chain": "xrp",
+        "network": "mainnet",
+        "address_type": "classic"
+      },
+      "public_key": "0323314d19b5eff3c387a420b92c3c3135995d268ece08076a59de4e4dc5356876",
+      "address": "rLByBRfnaEACsZYmAiYHoGi7oeiKAYiekv"
+    },
+    {
+      "profile": {
+        "chain": "solana",
+        "network": "mainnet",
+        "address_type": "ed25519"
+      },
+      "public_key": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+      "address": "4zvwRjXUKGfvwnParsHAS3HuSVzV5cA4McphgmoCtajS"
+    },
+    {
+      "profile": {
+        "chain": "stellar",
+        "network": "mainnet",
+        "address_type": "ed25519"
+      },
+      "public_key": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+      "address": "GA5WUJ54Z23KILLCUOUNAKTPBVZWKMQVO4O6EQ5GHLAERIMLLHNCSKYH"
+    },
+    {
+      "profile": {
+        "chain": "algorand",
+        "network": "mainnet",
+        "address_type": "ed25519"
+      },
+      "public_key": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+      "address": "HNVCPPGOW2SC2YVDVDICU3YNONSTEFLXDXREHJR2YBEKDC2Z3IUZSC6YGI"
+    },
+    {
+      "profile": {
+        "chain": "solana",
+        "network": "mainnet",
+        "address_type": "ed25519"
+      },
+      "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "address": "FAe4sisG95oZ42w7buUn5qEE4TAnfTTFPiguZUHmhiF"
+    },
+    {
+      "profile": {
+        "chain": "stellar",
+        "network": "mainnet",
+        "address_type": "ed25519"
+      },
+      "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "address": "GAB2CB576PHBBPQ5ODORRZ2LYCMWPZGWGCN2KDK7DXOIMZASKUY3QZ6Q"
+    },
+    {
+      "profile": {
+        "chain": "algorand",
+        "network": "mainnet",
+        "address_type": "ed25519"
+      },
+      "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "address": "AOQQPP7TZYIL4HLQ3UMOOS6ATFT6JVRQTOSQ2XY53SDGIESVGG4MPFYUMQ"
+    },
+    {
+      "profile": {
+        "chain": "solana",
+        "network": "mainnet",
+        "address_type": "ed25519"
+      },
+      "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "address": "FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z"
+    },
+    {
+      "profile": {
+        "chain": "stellar",
+        "network": "mainnet",
+        "address_type": "ed25519"
+      },
+      "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "address": "GDLVVGABQKYQVN6VJP7NHSLEA45A5YLS6PNKMIZFV4BBU2HXA5IRVHUR"
+    },
+    {
+      "profile": {
+        "chain": "algorand",
+        "network": "mainnet",
+        "address_type": "ed25519"
+      },
+      "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "address": "25NJQAMCWEFLPVKL73J4SZAHHIHOC4XT3KTCGJNPAINGR5YHKENMEF5QTE"
+    }
+  ]
+}

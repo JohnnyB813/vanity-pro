@@ -1,0 +1,9 @@
+{
+  "package": "jni-macros",
+  "version": "0.22.4",
+  "declared_license": "MIT OR Apache-2.0",
+  "repository": "https://github.com/jni-rs/jni-rs",
+  "crate_vcs_commit": "33045a124105c939d1e2cbdcb5a39e5d868ffa03",
+  "url": "https://raw.githubusercontent.com/jni-rs/jni-rs/33045a124105c939d1e2cbdcb5a39e5d868ffa03/LICENSE-MIT",
+  "sha256": "fea1d5bf3dd71605ce5d7d2ff695c1837e914c77195e523a86b5391716477960"
+}

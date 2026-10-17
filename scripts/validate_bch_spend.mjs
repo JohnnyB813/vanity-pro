@@ -1,0 +1,26 @@
+// Independent offline BCH VM spend gate. Synthetic fixture keys only.
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { decodePrivateKeyWif, cashAddressToLockingBytecode, generateSigningSerializationBCH, secp256k1, sha256, encodeDataPush, flattenBinArray, createVirtualMachineBCH, encodeTransactionBCH, binToHex } from '../.tools/v4-node-validation/node_modules/@bitauth/libauth/build/index.js';
+const [fixtures,output]=process.argv.slice(2);
+assert(fixtures&&output,'Pass the synthetic fixture directory and report output path');
+const rows=JSON.parse(fs.readFileSync(path.join(fixtures,'manifest.json'),'utf8'));
+const row=rows.find(r=>r.profile.chain==='bitcoin-cash');
+const native=JSON.parse(fs.readFileSync(row.native,'utf8'));
+const decoded=decodePrivateKeyWif(native.wif);assert.notEqual(typeof decoded,'string');assert.equal(decoded.type,'mainnet');
+const publicKey=secp256k1.derivePublicKeyCompressed(decoded.privateKey);assert.notEqual(typeof publicKey,'string');assert.equal(binToHex(publicKey),row.public_key);
+const lock=cashAddressToLockingBytecode(row.address);assert.notEqual(typeof lock,'string');
+const tx={version:2,locktime:0,inputs:[{outpointIndex:0,outpointTransactionHash:new Uint8Array(32).fill(0x11),sequenceNumber:0xffffffff,unlockingBytecode:new Uint8Array()}],outputs:[{valueSatoshis:9000n,lockingBytecode:lock.bytecode}]};
+const sourceOutputs=[{valueSatoshis:10000n,lockingBytecode:lock.bytecode}];
+const serialization=generateSigningSerializationBCH({transaction:tx,sourceOutputs,inputIndex:0},{coveredBytecode:lock.bytecode,signingSerializationType:Uint8Array.of(0x41)});
+const hash=sha256.hash(sha256.hash(serialization));const der=secp256k1.signMessageHashDER(decoded.privateKey,hash);assert.notEqual(typeof der,'string');
+const signature=flattenBinArray([der,Uint8Array.of(0x41)]);
+tx.inputs[0].unlockingBytecode=flattenBinArray([encodeDataPush(signature),encodeDataPush(publicKey)]);
+const vm=createVirtualMachineBCH();assert.equal(vm.verify({transaction:tx,sourceOutputs}),true);
+const encoded=encodeTransactionBCH(tx);const txid=binToHex(sha256.hash(sha256.hash(encoded)).reverse());
+tx.inputs[0].unlockingBytecode[10]^=1;assert.notEqual(vm.verify({transaction:tx,sourceOutputs}),true);
+decoded.privateKey.fill(0);
+const report={profile:row.profile,address:row.address,sdk:JSON.parse(fs.readFileSync('.tools/v4-node-validation/node_modules/@bitauth/libauth/package.json','utf8')).version,checks:['native compressed mainnet WIF import','CashAddr P2PKH script recovery','BCH SIGHASH_ALL|FORKID (0x41)','complete signed transaction accepted by BCH VM','corrupted signature rejected by BCH VM'],offline_transaction_id:txid,broadcast:false};
+fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({profile:'bitcoin-cash',vm_spend:'passed',corruption_rejection:'passed'}));

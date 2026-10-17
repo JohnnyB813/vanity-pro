@@ -1,0 +1,134 @@
+{
+  "provenance": {
+    "method": "Independent public affine field formulas and standard hashlib hashes; no private inputs",
+    "generator": "scripts/optimization_vectors.py",
+    "strategy": "endomorphism-v1",
+    "reference": "licenses/optimization-provenance.json"
+  },
+  "job": {
+    "schema": 3,
+    "session_id": "00000000-0000-0000-0000-000000000000",
+    "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "pattern": {
+      "prefix": "000",
+      "suffix": "",
+      "profile": {
+        "chain": "warthog",
+        "network": "mainnet",
+        "address_type": "account"
+      }
+    },
+    "strategy": "endomorphism-v1"
+  },
+  "job_fingerprint": "6c61c8abcb5ba1ba3006713e4d3f591239928b7512974c025bf6096d3d9d4445",
+  "vectors": [
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transform": "identity",
+      "public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "751e76e8199196d454941c45d1b3a323f1433bd6ffded884"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transform": "endo1",
+      "public_key": "02bcace2e99da01887ab0102b696902325872844067f15e98da7bba04400b88fcb",
+      "address": "63e02715991fd824dcf5536cf46434eb728ce6d71f6e71e8"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transform": "endo2",
+      "public_key": "02c994b69768832bcbff5e9ab39ae8d1d3763bbf1e531bed98fe51de5ee84f50fb",
+      "address": "61c478f6a73baac0fceec4524e097ac9292e2c0e2a26afaa"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transform": "negate",
+      "public_key": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "address": "adde4c73c7b9cee17da6c7b3e2b2eea1a0dcbe675de096be"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transform": "negate-endo1",
+      "public_key": "03bcace2e99da01887ab0102b696902325872844067f15e98da7bba04400b88fcb",
+      "address": "516becf48ea6f02f20591504925d87bc62e9014f1160f983"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transform": "negate-endo2",
+      "public_key": "03c994b69768832bcbff5e9ab39ae8d1d3763bbf1e531bed98fe51de5ee84f50fb",
+      "address": "9226f4f38f59b60ad6d41fd78c7dcadb40cf15153315dc8c"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000003",
+      "transform": "identity",
+      "public_key": "02e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13",
+      "address": "c42e7ef92fdb603af844d064faad95db9bcdfd3dea66d075"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000003",
+      "transform": "endo1",
+      "public_key": "021b77921f0d3829075c45faf8b90e324b714c30b5ab4871275bde5b333b306100",
+      "address": "a430acfff80dfc6553cf507af02c7370a43849420e277023"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000003",
+      "transform": "endo2",
+      "public_key": "02fff491ef31ba56054b9bbc02b3e6b9afc247bbba45d719542f27101edc0aca4b",
+      "address": "6d421db0e38ea912fa3e8096bba01aa20b95aef8893392a7"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000003",
+      "transform": "negate",
+      "public_key": "03e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13",
+      "address": "a194462b709e46d44ec0c6f960ea3ed8ca68364598eca4e7"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000003",
+      "transform": "negate-endo1",
+      "public_key": "031b77921f0d3829075c45faf8b90e324b714c30b5ab4871275bde5b333b306100",
+      "address": "b6cb6144d38ae6e0941c8167ada1d1f59b597b479d7749cc"
+    },
+    {
+      "offset": "0000000000000000000000000000000000000000000000000000000000000003",
+      "transform": "negate-endo2",
+      "public_key": "03fff491ef31ba56054b9bbc02b3e6b9afc247bbba45d719542f27101edc0aca4b",
+      "address": "f1edf8fa95528d7687bffe05650bbab02f27befeab8d01e0"
+    },
+    {
+      "offset": "000000000000000000000000000000000000000000000000000000000000000a",
+      "transform": "identity",
+      "public_key": "03774ae7f858a9411e5ef4246b70c65aac5649980be5c17891bbec17895da008cb",
+      "address": "362995a6e6922a04e0b832a80bc56c33709a42d2d0bcf0f7"
+    },
+    {
+      "offset": "000000000000000000000000000000000000000000000000000000000000000a",
+      "transform": "endo1",
+      "public_key": "0351f4d3d1171dac1d8d897c41bebf1a2679859bb70b5ff620c5ff4334bb209ce7",
+      "address": "4da676634b1dafeabc8bc1df59ecdb93d5c576ffc4cf3239"
+    },
+    {
+      "offset": "000000000000000000000000000000000000000000000000000000000000000a",
+      "transform": "endo2",
+      "public_key": "0336c04436903912c413825f52d07a8b2d3030cc3d0ede914d7e14a540e73f567d",
+      "address": "8c29148564506bbf0bd5e3017f508cb66c6de5bb431486cf"
+    },
+    {
+      "offset": "000000000000000000000000000000000000000000000000000000000000000a",
+      "transform": "negate",
+      "public_key": "02774ae7f858a9411e5ef4246b70c65aac5649980be5c17891bbec17895da008cb",
+      "address": "87c68ed054beb938259f10591e85bc71c820bd820fa885e5"
+    },
+    {
+      "offset": "000000000000000000000000000000000000000000000000000000000000000a",
+      "transform": "negate-endo1",
+      "public_key": "0251f4d3d1171dac1d8d897c41bebf1a2679859bb70b5ff620c5ff4334bb209ce7",
+      "address": "c099a6d67f6cb5c5eb1b5f6b47f74aa29ea22b822602b177"
+    },
+    {
+      "offset": "000000000000000000000000000000000000000000000000000000000000000a",
+      "transform": "negate-endo2",
+      "public_key": "0236c04436903912c413825f52d07a8b2d3030cc3d0ede914d7e14a540e73f567d",
+      "address": "61e3a441b1daa7e9dbb78a41bdafcbfc71d00f54f0bbc2d1"
+    }
+  ]
+}

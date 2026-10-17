@@ -1,0 +1,5 @@
+{
+  "url": "https://raw.githubusercontent.com/bitcoin/bips/e35a46ecf3031c21dc7f7fdb694986789a3a8144/bip-0341/wallet-test-vectors.json",
+  "sha256": "403e19fb81dd1f31e745699216308f61fb403774b2aafa87b631b8f7c042d37f",
+  "license": "BSD-3-Clause (BIP341 at pinned revision)"
+}

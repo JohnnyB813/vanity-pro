@@ -1,0 +1,744 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": ".cargo/config.toml"
+    },
+    {
+      "path": ".gitattributes"
+    },
+    {
+      "path": ".github/workflows/ci.yml"
+    },
+    {
+      "path": ".gitignore"
+    },
+    {
+      "path": "assets/field-known.json",
+      "kind": "public-fixture",
+      "sha256": "ee4fe4f70ce08515434d6b90642dfb9076c37b1deb7f5bb5469069e7d13b3734"
+    },
+    {
+      "path": "assets/vanity.ico"
+    },
+    {
+      "path": "build_fingerprints.rs"
+    },
+    {
+      "path": "build.rs"
+    },
+    {
+      "path": "Cargo.lock"
+    },
+    {
+      "path": "Cargo.toml"
+    },
+    {
+      "path": "docs/ACCEPTANCE-GUI.md"
+    },
+    {
+      "path": "docs/ACCEPTANCE-v0.3.md"
+    },
+    {
+      "path": "docs/ACCEPTANCE-v0.4.md"
+    },
+    {
+      "path": "docs/ACCEPTANCE.md"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md"
+    },
+    {
+      "path": "docs/BENCHMARKS-v0.4.md"
+    },
+    {
+      "path": "docs/BENCHMARKS.md"
+    },
+    {
+      "path": "docs/BUILD.md"
+    },
+    {
+      "path": "docs/COMPATIBILITY.md"
+    },
+    {
+      "path": "docs/FUTURE-CHAINS.md"
+    },
+    {
+      "path": "docs/GPU-OPTIMIZATION-REPORT.md"
+    },
+    {
+      "path": "docs/GPU-PERFORMANCE-BASELINE.md"
+    },
+    {
+      "path": "docs/GUI-TEXT.md"
+    },
+    {
+      "path": "docs/GUI.md"
+    },
+    {
+      "path": "docs/HARDWARE-OPTIMIZATION.md"
+    },
+    {
+      "path": "docs/KERNEL-PROVENANCE.md"
+    },
+    {
+      "path": "docs/MULTICHAIN.md"
+    },
+    {
+      "path": "docs/OPTIMIZATIONS.md"
+    },
+    {
+      "path": "docs/SECURITY-v0.4.md"
+    },
+    {
+      "path": "docs/SECURITY.md"
+    },
+    {
+      "path": "docs/SLIM-RELEASE.md"
+    },
+    {
+      "path": "docs/SPLIT-KEY.md"
+    },
+    {
+      "path": "docs/WARTHOG.md"
+    },
+    {
+      "path": "kernels/chains.cl"
+    },
+    {
+      "path": "kernels/fast_field.cl"
+    },
+    {
+      "path": "kernels/field_bounded.cl"
+    },
+    {
+      "path": "kernels/field_probe.cl"
+    },
+    {
+      "path": "kernels/hash160_fixed.cl"
+    },
+    {
+      "path": "kernels/keccak_ternary.cl"
+    },
+    {
+      "path": "kernels/keccak_tuned.cl"
+    },
+    {
+      "path": "kernels/lab_probes.cl"
+    },
+    {
+      "path": "kernels/profile.cl"
+    },
+    {
+      "path": "kernels/recurrence.cl"
+    },
+    {
+      "path": "kernels/search.cl"
+    },
+    {
+      "path": "LICENSE"
+    },
+    {
+      "path": "licenses/1miner-MIT.txt"
+    },
+    {
+      "path": "licenses/bitcoin-bips.txt"
+    },
+    {
+      "path": "licenses/crates/accesskit_atspi_common-0.18.1/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/accesskit_atspi_common-0.18.1/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "74cb77bca175a21e1759b106433485da1122b660c756c9be590d76b941d1a802"
+    },
+    {
+      "path": "licenses/crates/accesskit_consumer-0.35.0/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/accesskit_consumer-0.35.0/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "79eb78a587280e4e8559b68a1904ea3d8ea619408b466bc812cf221646cbba42"
+    },
+    {
+      "path": "licenses/crates/accesskit_consumer-0.36.0/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/accesskit_consumer-0.36.0/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "f0fffd9e17526cb1616c42aaeb1ab99dd0f9d132391faf41917f449a5b1d52f6"
+    },
+    {
+      "path": "licenses/crates/accesskit_consumer-0.38.0/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/accesskit_consumer-0.38.0/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "2b0e429b412f2aa4f34699e0dbc6932ca3c3a80ca8453e853b9bec8a1a7dbf4d"
+    },
+    {
+      "path": "licenses/crates/accesskit_macos-0.26.3/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/accesskit_macos-0.26.3/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "66f28600b64b215b9ce4ef6d716d6bbedeb5f2f0357b036f943c8c74cc3741ce"
+    },
+    {
+      "path": "licenses/crates/accesskit_unix-0.21.1/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/accesskit_unix-0.21.1/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "cc1073cacf5ee2594d795703c43ab5fd026ee77c8e76b73e3acb362c661a10e5"
+    },
+    {
+      "path": "licenses/crates/accesskit_windows-0.32.1/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/accesskit_windows-0.32.1/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "c98d8b04da166fdb0a89f7d066e32065bab45563795ec2ea00692aacc6bb1246"
+    },
+    {
+      "path": "licenses/crates/accesskit_winit-0.32.2/LICENSE-APACHE"
+    },
+    {
+      "path": "licenses/crates/accesskit_winit-0.32.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "9e3ec53fc9fb3d1d41764ad9d78f5c5d653122e0551f82fb5c9e7f9c4de62de1"
+    },
+    {
+      "path": "licenses/crates/accesskit-0.24.1/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/accesskit-0.24.1/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "ed92eb36e5a730e9d2cef89c92ad13791b6366d15e3b9ac079e1fae410b5fe43"
+    },
+    {
+      "path": "licenses/crates/bitcoin_hashes-0.14.101/CC0-1.0.txt"
+    },
+    {
+      "path": "licenses/crates/bitcoin_hashes-0.14.101/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "a4e6e797d2b5de1241c0642ee78c055d7ca6bf098cb5d16a1e06c52b993ef7bc"
+    },
+    {
+      "path": "licenses/crates/bitcoin-consensus-encoding-1.3.0/CC0-1.0.txt"
+    },
+    {
+      "path": "licenses/crates/bitcoin-consensus-encoding-1.3.0/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "80531c00009531f9a0987838ed94ab092df4487c23da4bc4b8f4041f2b6a1b8d"
+    },
+    {
+      "path": "licenses/crates/bitcoin-internals-0.7.0/CC0-1.0.txt"
+    },
+    {
+      "path": "licenses/crates/bitcoin-internals-0.7.0/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "818c072d6311ed84157c79885e4b1a21a3a51556b9cce4fffc07865ab414386e"
+    },
+    {
+      "path": "licenses/crates/bitcoin-io-0.1.101/CC0-1.0.txt"
+    },
+    {
+      "path": "licenses/crates/bitcoin-io-0.1.101/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "b53d94ea4fd04013fa9c79eb493e9399122cacbe9919d9665a36ba17f5c343c5"
+    },
+    {
+      "path": "licenses/crates/block2-0.5.1/LICENSE.txt"
+    },
+    {
+      "path": "licenses/crates/block2-0.5.1/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "4cfdb87bb2becf70063e3783055f4b222734f04b6cd1daaaf15ff642717ff260"
+    },
+    {
+      "path": "licenses/crates/clipboard-win-5.4.1/LICENSE"
+    },
+    {
+      "path": "licenses/crates/clipboard-win-5.4.1/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "a17da2580108ea02512a250421a1289ba47732031c55c11876e738336677aeb3"
+    },
+    {
+      "path": "licenses/crates/dlopen2_derive-0.4.3/LICENSE"
+    },
+    {
+      "path": "licenses/crates/dlopen2_derive-0.4.3/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "220b0b49ccbfa8610358119a27c6c01a1651d41b576e4acf635564aa41dbf14a"
+    },
+    {
+      "path": "licenses/crates/dlopen2-0.8.2/LICENSE"
+    },
+    {
+      "path": "licenses/crates/dlopen2-0.8.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "1ffb7a7fc002fa225cbc1029e25a40d1731cc831cc76cb61d2f57059b44c4d06"
+    },
+    {
+      "path": "licenses/crates/ecolor-0.36.2/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/ecolor-0.36.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "17a7e98a12cdf454fa3e4ede9c1d68386ee4a87c59d52d767f06b0e1abbcfaf0"
+    },
+    {
+      "path": "licenses/crates/eframe-0.36.2/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/eframe-0.36.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "cff592ee981b56ed95ddbfb0b034b1f57cbb24398ca0d932a94a724415687330"
+    },
+    {
+      "path": "licenses/crates/egui_glow-0.36.2/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/egui_glow-0.36.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "a1b24a57a62481467506a51638c334d3b1d68aeb0a117fa6dac0f5485e6eb188"
+    },
+    {
+      "path": "licenses/crates/egui_kittest-0.36.2/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/egui_kittest-0.36.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "cc943e31c5c2f9a4834ab9bb345defcad4fc856808bb6bc94c9722ba2fce6fa9"
+    },
+    {
+      "path": "licenses/crates/egui-0.36.2/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/egui-0.36.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "d5342ecbe92abc62643aba73ba919805409bfe4aa0fc17a91e442936d22c870f"
+    },
+    {
+      "path": "licenses/crates/egui-winit-0.36.2/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/egui-winit-0.36.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "fdaa44dc4b2dc9d0c2485a7ab7a5fbde3b804a027773af24deb485e6fc4875c6"
+    },
+    {
+      "path": "licenses/crates/emath-0.36.2/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/emath-0.36.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "38d54f869b8b404e65a940a39cb53176476559fa642bafda8bc667dd759a8f18"
+    },
+    {
+      "path": "licenses/crates/epaint-0.36.2/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/epaint-0.36.2/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "0b583f25dfe453d022c0eaf7c8b4f0d09aff554cb4fbed905fd5670622b3d158"
+    },
+    {
+      "path": "licenses/crates/gl_generator-0.14.0/LICENSE"
+    },
+    {
+      "path": "licenses/crates/gl_generator-0.14.0/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "7af1e0edcf27cba99bada8713f6b91f148e525ae127caa473f5b409bff3ae975"
+    },
+    {
+      "path": "licenses/crates/jni-0.22.4/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/jni-0.22.4/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "63823e3507813adc04bf4a4164bde0bc7ff4d1e621fd074a0062db9f0bd53ac4"
+    },
+    {
+      "path": "licenses/crates/jni-macros-0.22.4/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/jni-macros-0.22.4/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "065e41a8fcdf185913dd97b68e919e2af2c730aea62508c9009204ba8e5ab2aa"
+    },
+    {
+      "path": "licenses/crates/jni-sys-macros-0.4.1/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/jni-sys-macros-0.4.1/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "a18e494d650d0a47355c50b9932272d90b3aa6a9902c2fa7d2994edda18cbe91"
+    },
+    {
+      "path": "licenses/crates/khronos_api-3.1.0/LICENSE"
+    },
+    {
+      "path": "licenses/crates/khronos_api-3.1.0/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "21459cd86359e2bd02f5720fa48de026cbdbb8f932058f4dc7b560dfd81f78a6"
+    },
+    {
+      "path": "licenses/crates/profiling-1.0.18/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/crates/profiling-1.0.18/SOURCE.json",
+      "kind": "public-fixture",
+      "sha256": "9543acdab198141f96b520310ed791b015980be48323097c2a8be8959939c394"
+    },
+    {
+      "path": "licenses/curve25519-dalek-4.1.3/LICENSE"
+    },
+    {
+      "path": "licenses/k256-0.13.4/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/optimization-provenance.json"
+    },
+    {
+      "path": "licenses/profanity-MIT.txt"
+    },
+    {
+      "path": "licenses/ripemd-0.1.3/LICENSE-APACHE"
+    },
+    {
+      "path": "licenses/ripemd-0.1.3/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/secp256k1-sys-0.11.0/COPYING"
+    },
+    {
+      "path": "licenses/sha2-0.10.9/LICENSE-MIT"
+    },
+    {
+      "path": "licenses/tiny-sha3-MIT.txt"
+    },
+    {
+      "path": "packaging/dependencies-linux.json",
+      "kind": "public-fixture",
+      "sha256": "c9ddd8e7537eaea7934cd5dd56ee3acf357799ccf559116b559d6ca2c377531e"
+    },
+    {
+      "path": "packaging/dependencies-windows-cli.json",
+      "kind": "public-fixture",
+      "sha256": "5a90f5ddaa019b49c927112ff906ae44e6ef1a1c37088e2a86581d4e22109bd6"
+    },
+    {
+      "path": "packaging/dependencies-windows.json",
+      "kind": "public-fixture",
+      "sha256": "f90950fc238bcccd94741828f1af32bfd4f1bd1aeafa387f8e44436a2305bee0"
+    },
+    {
+      "path": "packaging/release-files.json"
+    },
+    {
+      "path": "packaging/source-files.json"
+    },
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "scripts/benchmark_chains.py"
+    },
+    {
+      "path": "scripts/benchmark_summary.py"
+    },
+    {
+      "path": "scripts/bounded_field_vectors.py"
+    },
+    {
+      "path": "scripts/chain_vectors.py"
+    },
+    {
+      "path": "scripts/compare_gpu.py"
+    },
+    {
+      "path": "scripts/fetch_license_notices.py"
+    },
+    {
+      "path": "scripts/field_vectors.py"
+    },
+    {
+      "path": "scripts/generate_keccak_ternary.py"
+    },
+    {
+      "path": "scripts/gpu_latency.py"
+    },
+    {
+      "path": "scripts/hardware_benchmark.py"
+    },
+    {
+      "path": "scripts/import_reference_field.py"
+    },
+    {
+      "path": "scripts/make_icon.py"
+    },
+    {
+      "path": "scripts/optimization_vectors.py"
+    },
+    {
+      "path": "scripts/package_inventory.py"
+    },
+    {
+      "path": "scripts/package_release.py"
+    },
+    {
+      "path": "scripts/package_source.py"
+    },
+    {
+      "path": "scripts/smoke_cli.py"
+    },
+    {
+      "path": "scripts/stress_search.py"
+    },
+    {
+      "path": "scripts/sweep_gpu.py"
+    },
+    {
+      "path": "scripts/validate_bch_spend.mjs"
+    },
+    {
+      "path": "scripts/validate_chain_wallets.py"
+    },
+    {
+      "path": "scripts/validate_warthog_wallets.py"
+    },
+    {
+      "path": "scripts/verify_fixture.py"
+    },
+    {
+      "path": "scripts/verify_release.py"
+    },
+    {
+      "path": "src/backend/autotune.rs"
+    },
+    {
+      "path": "src/backend/calibration_sampling.rs"
+    },
+    {
+      "path": "src/backend/calibration.rs"
+    },
+    {
+      "path": "src/backend/chain_gpu.rs"
+    },
+    {
+      "path": "src/backend/cpu.rs"
+    },
+    {
+      "path": "src/backend/hashes.rs"
+    },
+    {
+      "path": "src/backend/mod.rs"
+    },
+    {
+      "path": "src/backend/opencl.rs"
+    },
+    {
+      "path": "src/backend/profiling.rs"
+    },
+    {
+      "path": "src/backend/public_batch.rs"
+    },
+    {
+      "path": "src/backend/qualification.rs"
+    },
+    {
+      "path": "src/backend/recurrence.rs"
+    },
+    {
+      "path": "src/chains.rs"
+    },
+    {
+      "path": "src/chains/difficulty.rs"
+    },
+    {
+      "path": "src/chains/matching.rs"
+    },
+    {
+      "path": "src/coordinator.rs"
+    },
+    {
+      "path": "src/crypto.rs"
+    },
+    {
+      "path": "src/desktop.rs"
+    },
+    {
+      "path": "src/gui_main.rs"
+    },
+    {
+      "path": "src/gui_text.rs"
+    },
+    {
+      "path": "src/gui_views.rs"
+    },
+    {
+      "path": "src/gui.rs"
+    },
+    {
+      "path": "src/key_manager.rs"
+    },
+    {
+      "path": "src/key_manager/ed_batch.rs"
+    },
+    {
+      "path": "src/key_manager/multichain.rs"
+    },
+    {
+      "path": "src/key_manager/probability.rs"
+    },
+    {
+      "path": "src/lib.rs"
+    },
+    {
+      "path": "src/main.rs"
+    },
+    {
+      "path": "src/model.rs"
+    },
+    {
+      "path": "src/split.rs"
+    },
+    {
+      "path": "src/storage.rs"
+    },
+    {
+      "path": "src/transforms.rs"
+    },
+    {
+      "path": "src/windows_acl.rs"
+    },
+    {
+      "path": "src/windows_native.rs"
+    },
+    {
+      "path": "src/windows_paths.rs"
+    },
+    {
+      "path": "src/work.rs"
+    },
+    {
+      "path": "START-HERE.md"
+    },
+    {
+      "path": "tests/build_fingerprints.rs"
+    },
+    {
+      "path": "tests/calibration_lifecycle.rs"
+    },
+    {
+      "path": "tests/chains.rs"
+    },
+    {
+      "path": "tests/core.rs"
+    },
+    {
+      "path": "tests/data/field-vectors.json",
+      "kind": "public-fixture",
+      "sha256": "2110223b9c5e579cddbaea75ca1162478592e1832ca852590e998b79c0670e23"
+    },
+    {
+      "path": "tests/desktop.rs"
+    },
+    {
+      "path": "tests/ethereum_fast.rs"
+    },
+    {
+      "path": "tests/field_transfer.rs"
+    },
+    {
+      "path": "tests/fixtures/bip341-source.json",
+      "kind": "public-fixture",
+      "sha256": "088f8ac2ecd60b30b6ebf6aadb4b8c7fe0b7ccec3bc7b7ec571a516955abfc33"
+    },
+    {
+      "path": "tests/fixtures/bip341-wallet.json",
+      "kind": "public-fixture",
+      "sha256": "403e19fb81dd1f31e745699216308f61fb403774b2aafa87b631b8f7c042d37f"
+    },
+    {
+      "path": "tests/fixtures/bip380-source.json",
+      "kind": "public-fixture",
+      "sha256": "65d438485a5f16dff29c3b8088a2f810cc7490f797c6f7ac2d859333fa2e957b"
+    },
+    {
+      "path": "tests/fixtures/bip380.mediawiki",
+      "kind": "public-fixture",
+      "sha256": "34e6510bb2eba9445a68eacf3d24d5a4e5f24481477488d5552f674ac81dd5fe"
+    },
+    {
+      "path": "tests/fixtures/bip86-source.json",
+      "kind": "public-fixture",
+      "sha256": "2f8d8d9661e0b0a5721a298c8cf5eb433e28bff95050a39e4635e002046d5099"
+    },
+    {
+      "path": "tests/fixtures/bip86.mediawiki",
+      "kind": "public-fixture",
+      "sha256": "d8d01dee331da07c2562615bc1f064c1868ec3fce61184973da76d1196c7f5b0"
+    },
+    {
+      "path": "tests/fixtures/bounded-field.json",
+      "kind": "public-fixture",
+      "sha256": "9eaa17fa90da2003d6927f4df40e105bcad5209cd529a20de8caaf8d036d767a"
+    },
+    {
+      "path": "tests/fixtures/chains-v4.json",
+      "kind": "public-fixture",
+      "sha256": "60f7b65a3aeb64bd022027b2fad7b447130c1a60926faa1784acd3bd16e9fc06"
+    },
+    {
+      "path": "tests/fixtures/optimization-v1.json",
+      "kind": "public-fixture",
+      "sha256": "85629d00278c193273a95eb22aba4b41c2dcfd3682843058eefc5894be243d77"
+    },
+    {
+      "path": "tests/fixtures/warthog.json",
+      "kind": "public-fixture",
+      "sha256": "0b9469a1c14a6c6775551d0af93db74b20a5546050ee2472d35d09854340141d"
+    },
+    {
+      "path": "tests/fixtures/web3-pbkdf2.json",
+      "kind": "public-fixture",
+      "sha256": "cf4c77bb246619b521ce64a6c5b8f7c770aadd5ec5caef2217534df6b017eb3c"
+    },
+    {
+      "path": "tests/gpu.rs"
+    },
+    {
+      "path": "tests/multichain_lifecycle.rs"
+    },
+    {
+      "path": "tests/optimizations.rs"
+    },
+    {
+      "path": "tests/reference/warthog_payment.cpp"
+    },
+    {
+      "path": "tests/split_desktop.rs"
+    },
+    {
+      "path": "tests/split_performance.rs"
+    },
+    {
+      "path": "tests/split.rs"
+    },
+    {
+      "path": "tests/test_hardware_benchmark.py"
+    },
+    {
+      "path": "tests/test_packaging.py"
+    },
+    {
+      "path": "tests/tron_fast.rs"
+    },
+    {
+      "path": "tests/warthog.rs"
+    }
+  ]
+}

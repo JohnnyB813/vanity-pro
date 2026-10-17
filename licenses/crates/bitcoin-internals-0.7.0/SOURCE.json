@@ -1,0 +1,11 @@
+{
+  "package": "bitcoin-internals",
+  "version": "0.7.0",
+  "declared_license": "CC0-1.0",
+  "repository": "https://github.com/rust-bitcoin/rust-bitcoin/",
+  "crate_vcs_commit": null,
+  "url": "https://spdx.org/licenses/CC0-1.0.txt",
+  "sha256": "540c887ac39a8f38fa1d178494ac29b9fec0faa6c24029a3ac99f8081bf4f19a",
+  "download_sha256": "e0456cbab4f7b5e7203e678faff37eadbdfef02e822db3b7a52a1dd9d3dc514a",
+  "transformation": "Removed SPDX template delimiters; complete prose and legal clauses retained"
+}

@@ -1,0 +1,9 @@
+{
+  "package": "accesskit_windows",
+  "version": "0.32.1",
+  "declared_license": "MIT OR Apache-2.0",
+  "repository": "https://github.com/AccessKit/accesskit",
+  "crate_vcs_commit": "1bbcf100942bac96c2c3a4a91cb67b0b20201a24",
+  "url": "https://raw.githubusercontent.com/AccessKit/accesskit/1bbcf100942bac96c2c3a4a91cb67b0b20201a24/LICENSE-MIT",
+  "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+}

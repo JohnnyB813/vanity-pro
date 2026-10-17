@@ -1,0 +1,9 @@
+{
+  "package": "egui",
+  "version": "0.36.2",
+  "declared_license": "MIT OR Apache-2.0",
+  "repository": "https://github.com/emilk/egui",
+  "crate_vcs_commit": "49682f8baa058bf49e011035cfbd6e825f88a5ef",
+  "url": "https://raw.githubusercontent.com/emilk/egui/49682f8baa058bf49e011035cfbd6e825f88a5ef/LICENSE-MIT",
+  "sha256": "95ca92f5f8ea5231f1580b3a2a799e8260af3114b900e1def5355a7f44bcf60c"
+}
