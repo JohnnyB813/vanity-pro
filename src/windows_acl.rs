@@ -10,12 +10,15 @@ use std::{
 use windows_sys::Win32::{
     Foundation::{CloseHandle, HANDLE, LocalFree},
     Security::{
+        ACCESS_ALLOWED_ACE,
         Authorization::{
-            ConvertSecurityDescriptorToStringSecurityDescriptorW, ConvertSidToStringSidW,
-            ConvertStringSecurityDescriptorToSecurityDescriptorW, GetSecurityInfo, SE_FILE_OBJECT,
+            ConvertSidToStringSidW, ConvertStringSecurityDescriptorToSecurityDescriptorW,
+            GetSecurityInfo, SE_FILE_OBJECT,
         },
-        DACL_SECURITY_INFORMATION, GetTokenInformation, OWNER_SECURITY_INFORMATION,
-        PROTECTED_DACL_SECURITY_INFORMATION, SetFileSecurityW, TOKEN_QUERY, TOKEN_USER, TokenUser,
+        DACL_SECURITY_INFORMATION, EqualSid, GetAce, GetSecurityDescriptorControl,
+        GetSecurityDescriptorDacl, GetSecurityDescriptorOwner, GetTokenInformation,
+        OWNER_SECURITY_INFORMATION, PROTECTED_DACL_SECURITY_INFORMATION, SE_DACL_PROTECTED,
+        SetFileSecurityW, TOKEN_QUERY, TOKEN_USER, TokenUser,
     },
     System::Threading::{GetCurrentProcess, OpenProcessToken},
 };
@@ -157,8 +160,9 @@ pub fn private(path: &Path) -> Result<()> {
     Ok(())
 }
 pub fn assert_private(file: &File) -> Result<()> {
-    // SAFETY: File owns a live kernel handle. GetSecurityInfo and conversion
-    // allocate the returned buffers; RAII frees them after copying the string.
+    let expected = descriptor(&expected(file.metadata()?.is_dir())?)?;
+    // SAFETY: File owns a live kernel handle. GetSecurityInfo allocates the
+    // returned descriptor, which remains owned by Allocation during validation.
     unsafe {
         let mut descriptor = ptr::null_mut();
         let status = GetSecurityInfo(
@@ -172,19 +176,85 @@ pub fn assert_private(file: &File) -> Result<()> {
             &mut descriptor,
         );
         ensure!(status == 0, "cannot inspect cache ACL: {status}");
-        let _descriptor = Allocation(descriptor);
-        let mut text = ptr::null_mut();
-        check(ConvertSecurityDescriptorToStringSecurityDescriptorW(
-            descriptor,
-            1,
-            OWNER_SECURITY_INFORMATION | DACL_SECURITY_INFORMATION,
-            &mut text,
-            ptr::null_mut(),
+        assert_private_descriptor(&Allocation(descriptor), &expected)?;
+    }
+    Ok(())
+}
+
+fn assert_private_descriptor(actual: &Allocation, expected: &Allocation) -> Result<()> {
+    const INVALID: &str =
+        "cache must have a protected current-owner-only DACL; use a fresh private directory";
+    // Compare security properties rather than SDDL spelling. Windows can render
+    // numeric SIDs as aliases and add auto-inheritance bookkeeping flags without
+    // changing the protected, single-owner grant.
+    // SAFETY: both allocations are valid descriptors returned by Windows APIs.
+    // The owner, ACL, and ACE pointers borrow them and never outlive their storage.
+    unsafe {
+        let mut control = 0;
+        let mut revision = 0;
+        check(GetSecurityDescriptorControl(
+            actual.0,
+            &mut control,
+            &mut revision,
         ))?;
-        let _text = Allocation(text.cast());
+        ensure!(control & SE_DACL_PROTECTED != 0, INVALID);
+        let mut actual_owner = ptr::null_mut();
+        let mut expected_owner = ptr::null_mut();
+        let mut defaulted = 0;
+        check(GetSecurityDescriptorOwner(
+            actual.0,
+            &mut actual_owner,
+            &mut defaulted,
+        ))?;
+        check(GetSecurityDescriptorOwner(
+            expected.0,
+            &mut expected_owner,
+            &mut defaulted,
+        ))?;
         ensure!(
-            allocated_string(text) == expected(file.metadata()?.is_dir())?,
-            "cache must have a protected current-owner-only DACL; use a fresh private directory"
+            !actual_owner.is_null()
+                && !expected_owner.is_null()
+                && EqualSid(actual_owner, expected_owner) != 0,
+            INVALID
+        );
+        let mut actual_acl = ptr::null_mut();
+        let mut expected_acl = ptr::null_mut();
+        let mut present = 0;
+        check(GetSecurityDescriptorDacl(
+            actual.0,
+            &mut present,
+            &mut actual_acl,
+            &mut defaulted,
+        ))?;
+        ensure!(
+            present != 0 && !actual_acl.is_null() && (*actual_acl).AceCount == 1,
+            INVALID
+        );
+        check(GetSecurityDescriptorDacl(
+            expected.0,
+            &mut present,
+            &mut expected_acl,
+            &mut defaulted,
+        ))?;
+        ensure!(
+            present != 0 && !expected_acl.is_null() && (*expected_acl).AceCount == 1,
+            INVALID
+        );
+        let mut actual_ace = ptr::null_mut();
+        let mut expected_ace = ptr::null_mut();
+        check(GetAce(actual_acl, 0, &mut actual_ace))?;
+        check(GetAce(expected_acl, 0, &mut expected_ace))?;
+        let actual_ace = &*actual_ace.cast::<ACCESS_ALLOWED_ACE>();
+        let expected_ace = &*expected_ace.cast::<ACCESS_ALLOWED_ACE>();
+        ensure!(
+            actual_ace.Header.AceType == expected_ace.Header.AceType
+                && actual_ace.Header.AceFlags == expected_ace.Header.AceFlags
+                && actual_ace.Mask == expected_ace.Mask
+                && EqualSid(
+                    ptr::addr_of!(actual_ace.SidStart).cast_mut().cast(),
+                    ptr::addr_of!(expected_ace.SidStart).cast_mut().cast(),
+                ) != 0,
+            INVALID
         );
     }
     Ok(())
@@ -198,6 +268,48 @@ mod tests {
         ImpersonateLoggedOnUser, RevertToSelf, SID_AND_ATTRIBUTES, TOKEN_DUPLICATE,
         TOKEN_IMPERSONATE,
     };
+
+    #[test]
+    fn equivalent_sid_spelling_and_acl_bookkeeping_are_accepted() {
+        for flags in ["", "OICI"] {
+            let expected = descriptor(&format!("O:S-1-5-18D:P(A;{flags};FA;;;S-1-5-18)")).unwrap();
+            for control in ["P", "PAI", "PAR"] {
+                let actual = descriptor(&format!("O:SYD:{control}(A;{flags};FA;;;SY)")).unwrap();
+                assert_private_descriptor(&actual, &expected).unwrap();
+            }
+        }
+    }
+
+    #[test]
+    fn owner_only_validation_rejects_changed_security_properties() {
+        let expected = descriptor("O:SYD:P(A;;FA;;;SY)").unwrap();
+        for sddl in [
+            "O:BAD:P(A;;FA;;;SY)",
+            "O:SYD:(A;;FA;;;SY)",
+            "O:SYD:PNO_ACCESS_CONTROL",
+            "O:SYD:P",
+            "O:SYD:P(A;;FA;;;SY)(A;;GR;;;WD)",
+            "O:SYD:P(A;;FA;;;WD)",
+            "O:SYD:P(D;;FA;;;SY)",
+            "O:SYD:P(A;;GR;;;SY)",
+            "O:SYD:P(A;ID;FA;;;SY)",
+            "O:SYD:P(A;OICI;FA;;;SY)",
+        ] {
+            let actual = descriptor(sddl).unwrap();
+            assert!(
+                assert_private_descriptor(&actual, &expected).is_err(),
+                "{sddl}"
+            );
+        }
+        let expected_directory = descriptor("O:SYD:P(A;OICI;FA;;;SY)").unwrap();
+        for flags in ["", "OI", "CI", "OICIIO", "OICIID"] {
+            let actual = descriptor(&format!("O:SYD:P(A;{flags};FA;;;SY)")).unwrap();
+            assert!(
+                assert_private_descriptor(&actual, &expected_directory).is_err(),
+                "{flags}"
+            );
+        }
+    }
     fn restricted_open(path: &Path) -> Result<std::io::Result<File>> {
         // SAFETY: all token/SID outputs are owned by RAII; impersonation is thread-local
         // and reverted before the result is returned, including during unwinding.

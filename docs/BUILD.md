@@ -87,7 +87,15 @@ separate explicit command against your own trusted build:
 The source is licensed MIT; third-party dependencies retain their own license terms.
 
 CI uses pinned Rust 1.99.0, locked dependencies, formatting/clippy/tests on Windows
-and Linux, parser properties, and a RustSec audit job. A `v*` tag triggers platform
-artifact packaging; it does not automatically publish a GitHub Release or claim
+and Linux, parser properties, and a RustSec audit job. Routine tests use
+`cargo test --profile ci --locked` (add `--no-default-features` on Linux).
+This profile inherits release optimization and assertion settings, disables LTO,
+and allows 16 codegen units so every test executable does not pay the distribution
+link cost. Standard and research checks share compiled dependencies in `target/ci`;
+production binaries remain in `target/release` and `target/cli/release`.
+CI caches Cargo downloads, CI build outputs, and the pinned audit executable.
+Superseded branch runs are cancelled. A `v*` tag or manual workflow run builds
+the full release-profile executables and triggers platform artifact packaging;
+it does not automatically publish a GitHub Release or claim
 cross-vendor GPU validation. Build outputs/checksums support repeatable provenance;
 bit-for-bit reproducibility across different host toolchains is not claimed.

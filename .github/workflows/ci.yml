@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
   test:
     strategy:
@@ -31,27 +35,53 @@ jobs:
           persist-credentials: false
       - name: Install pinned Rust tools
         run: rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
+      - name: Cache Rust dependencies and CI builds
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git/db
+            target/debug
+            target/ci
+          key: ${{ runner.os }}-rust-1.99.0-ci-v1-${{ hashFiles('Cargo.lock', 'Cargo.toml', '.cargo/config.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-rust-1.99.0-ci-v1-
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --locked ${{ matrix.cargo_flags }} -- -D warnings
-      - run: cargo test --release --locked ${{ matrix.cargo_flags }}
-      - name: Check research feature separately
-        run: cargo clippy --all-targets --locked ${{ matrix.cargo_flags }} --features developer-tools --target-dir target/developer -- -D warnings
-      - name: Test research feature separately
-        run: cargo test --release --locked ${{ matrix.cargo_flags }} --features developer-tools --target-dir target/developer
-      - name: Build production executables
-        run: cargo build --release --locked ${{ matrix.cargo_flags }}
+      - name: Check Windows owner-only file permissions first
+        if: matrix.platform == 'windows'
+        run: cargo test --profile ci --locked --lib windows_acl::tests
+      - run: cargo test --profile ci --locked ${{ matrix.cargo_flags }}
+      - name: Build standard CI executables
+        run: cargo build --profile ci --locked ${{ matrix.cargo_flags }}
+      - name: Smoke test trusted local CLI
+        run: python scripts/smoke_cli.py --binary target/ci/vanity${{ matrix.platform == 'windows' && '.exe' || '' }}
       - name: Check Windows CLI without GUI dependencies
         if: matrix.platform == 'windows'
         run: cargo clippy --no-default-features --bin vanity --locked -- -D warnings
-      - name: Build Windows CLI without GUI dependencies
+      - name: Build Windows CLI for CI without GUI dependencies
         if: matrix.platform == 'windows'
-        run: cargo build --release --locked --no-default-features --bin vanity --target-dir target/cli
+        run: cargo build --profile ci --locked --no-default-features --bin vanity
+      - name: Smoke test Windows CLI without GUI dependencies
+        if: matrix.platform == 'windows'
+        run: python scripts/smoke_cli.py --binary target/ci/vanity.exe
+      - name: Check research feature separately
+        run: cargo clippy --all-targets --locked ${{ matrix.cargo_flags }} --features developer-tools -- -D warnings
+      - name: Test research feature separately
+        run: cargo test --profile ci --locked ${{ matrix.cargo_flags }} --features developer-tools
       - run: python -m unittest discover -s tests -p "test_*.py"
       - run: python -O -m unittest discover -s tests -p "test_*.py"
-      - name: Smoke test trusted local CLI
+      - name: Build production executables
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        run: cargo build --release --locked ${{ matrix.cargo_flags }}
+      - name: Build production Windows CLI without GUI dependencies
+        if: matrix.platform == 'windows' && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+        run: cargo build --release --locked --no-default-features --bin vanity --target-dir target/cli
+      - name: Smoke test production CLI
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         run: python scripts/smoke_cli.py --binary target/release/vanity${{ matrix.platform == 'windows' && '.exe' || '' }}
       - name: Smoke test Windows CLI package executable
-        if: matrix.platform == 'windows'
+        if: matrix.platform == 'windows' && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
         run: python scripts/smoke_cli.py --binary target/cli/release/vanity.exe
       - name: Package production desktop or Linux CLI
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
@@ -80,5 +110,13 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.99.0 --profile minimal
-      - run: cargo +1.99.0 install cargo-audit --version 0.22.2 --locked
+      - name: Cache the pinned cargo-audit executable
+        id: audit-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cargo-audit
+          key: ${{ runner.os }}-rust-1.99.0-cargo-audit-0.22.2-v1
+      - name: Install cargo-audit on a cache miss
+        if: steps.audit-cache.outputs.cache-hit != 'true'
+        run: cargo +1.99.0 install cargo-audit --version 0.22.2 --locked
       - run: cargo +1.99.0 audit
