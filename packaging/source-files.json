@@ -468,6 +468,9 @@
       "path": "scripts/generate_keccak_ternary.py"
     },
     {
+      "path": "scripts/generate_wart_dapp_template.py"
+    },
+    {
       "path": "scripts/gpu_latency.py"
     },
     {
@@ -508,6 +511,9 @@
     },
     {
       "path": "scripts/validate_chain_wallets.py"
+    },
+    {
+      "path": "scripts/validate_wart_dapp_export.py"
     },
     {
       "path": "scripts/validate_warthog_wallets.py"
@@ -595,6 +601,14 @@
     },
     {
       "path": "src/key_manager/probability.rs"
+    },
+    {
+      "path": "src/key_manager/warthog_dapp.rs"
+    },
+    {
+      "path": "src/key_manager/warthog_dapp_template.db",
+      "kind": "public-fixture",
+      "sha256": "4720ff87351a8c6cd4fde0ecc304401e3717660808789bffa1a05d0ac64013bc"
     },
     {
       "path": "src/lib.rs"

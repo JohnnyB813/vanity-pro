@@ -152,6 +152,26 @@ fn warthog_cpu_recovery_verified_wallet_and_native_json() {
     let public = secp256k1::PublicKey::from_secret_key(&secp256k1::Secp256k1::new(), &secret);
     assert_eq!(hex::encode(public.serialize()), data["publicKey"]);
     assert_eq!(p.address(&public).unwrap(), address);
+    let dapp = temp.path().join("wart-dapp.db");
+    assert!(vanity_pro::export_native(&wallet, "incorrect", &dapp).is_err());
+    assert!(!dapp.exists());
+    assert_eq!(
+        vanity_pro::export_native(&wallet, wallet_password, &dapp).unwrap(),
+        address
+    );
+    let database = std::fs::read(&dapp).unwrap();
+    assert_eq!(&database[..16], b"SQLite format 3\0");
+    assert!(
+        database
+            .windows(address.len())
+            .any(|window| window == address.as_bytes())
+    );
+    assert!(
+        !database
+            .windows(private.len())
+            .any(|window| window == private.as_bytes())
+    );
+    assert!(vanity_pro::export_native(&wallet, wallet_password, &dapp).is_err());
     assert!(vanity_pro::export_native(&wallet, wallet_password, &native).is_err());
     let mut changed: serde_json::Value = storage::read_json(&wallet).unwrap();
     changed["metadata"]["profile"]["chain"] = serde_json::json!("cosmos");
