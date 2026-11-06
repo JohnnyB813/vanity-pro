@@ -38,6 +38,9 @@
     "src/crypto.rs": "ff61388dcfc74ef2e0ac02ef8c210ee9c7655664cefdef507f3c8b0afc849ab2",
     "src/key_manager.rs": "5e8eeada1cce20d1f15c507b06284a312672988b55aeb742a0c8def1526c08ef",
     "src/key_manager/multichain.rs": "0e5f955f992932865468a8b9bded5191f5132b0f7989f1ccd9e3f9a8a114ce9a",
+    "src/key_manager/ed_batch.rs": "2efa55132a4bf98deec84a699298f451f53153332dd6605646d7511b14d89673",
+    "src/key_manager/probability.rs": "3ae639ba07029dca62647ffc84326ebd89a4e66214af26fae1b079e920e761c3",
+    "src/key_manager/warthog_dapp.rs": "792a78e0f02c968c40d095d5c63abe3d87a61360b83d96b401160e897ebc55b2",
     "src/model.rs": "e4c2481a03fb28b0598859e2d346dc98b63dee401380e8f8caac51b0ffa24ccd",
     "src/lib.rs": "e8045a0ef90e67f8924da5ad0acb8c96085198b8575a47497630445dd5facccd"
   }

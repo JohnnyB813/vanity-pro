@@ -20,6 +20,7 @@ POLICY = "packaging/public-arithmetic-audit.json"
 REVIEWED_FILES = {
     "src/backend/public_batch.rs", "src/backend/cpu.rs", "src/backend/mod.rs",
     "src/crypto.rs", "src/key_manager.rs", "src/key_manager/multichain.rs",
+    "src/key_manager/ed_batch.rs", "src/key_manager/probability.rs", "src/key_manager/warthog_dapp.rs",
     "src/model.rs", "src/lib.rs",
 }
 
@@ -62,11 +63,11 @@ def validate_boundary(root=ROOT):
     for name, expected in policy["reviewed_files_sha256"].items():
         require(hashlib.sha256((root / name).read_bytes()).hexdigest() == expected,
                 name + " changed")
-    allowed = {"src/backend/public_batch.rs", "src/backend/cpu.rs"}
+    allowed = {"src/backend/public_batch.rs", "src/backend/cpu.rs", "src/backend/mod.rs"}
     for path in (root / "src").rglob("*.rs"):
-        if re.search(r"\bk256\b", path.read_text(encoding="utf-8")):
+        if re.search(r"\b(?:k256|public_batch)\b", path.read_text(encoding="utf-8")):
             require(path.relative_to(root).as_posix() in allowed,
-                    "additional k256 source consumer: " + path.relative_to(root).as_posix())
+                    "additional public arithmetic consumer: " + path.relative_to(root).as_posix())
 
 
 def main():

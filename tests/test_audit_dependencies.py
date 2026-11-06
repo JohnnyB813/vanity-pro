@@ -47,9 +47,12 @@ class PublicArithmeticAuditTests(unittest.TestCase):
     def test_new_private_key_consumer_requires_review(self):
         path = self.root / "src/key_manager/new_signer.rs"
         path.parent.mkdir(exist_ok=True)
-        path.write_text("use k256::SecretKey;\n")
-        with self.assertRaisesRegex(ValueError, "additional k256 source consumer"):
-            audit.validate_boundary(self.root)
+        for source in ["use k256::SecretKey;\n",
+                       "use crate::backend::public_batch::PublicPoint;\n"]:
+            with self.subTest(source=source):
+                path.write_text(source)
+                with self.assertRaisesRegex(ValueError, "additional public arithmetic consumer"):
+                    audit.validate_boundary(self.root)
 
     def test_changed_private_key_boundary_requires_review(self):
         path = self.root / "src/key_manager.rs"

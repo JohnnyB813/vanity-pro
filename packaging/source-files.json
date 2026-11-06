@@ -769,7 +769,7 @@
     {
       "path": "packaging/public-arithmetic-audit.json",
       "kind": "public-fixture",
-      "sha256": "dcff461fe35fdeddf92f5b8d36bd59b043467cf24fbf6ce85db0d0a36b25b5b4"
+      "sha256": "096152582d1f3c81e6b76406baa11740bc48e64d7f4e1a68bc80549e62c764c3"
     },
     {
       "path": "scripts/audit_dependencies.py"
