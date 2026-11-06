@@ -1312,6 +1312,7 @@ mod tests {
             storage::write_json(&encrypted, &store, false).unwrap();
             export_native(&encrypted, password, &folder.join("wallet.json")).unwrap();
             export_native(&encrypted, password, &folder.join("wart-dapp.db")).unwrap();
+            export_native(&encrypted, password, &folder.join("wart-dapp-repeat.db")).unwrap();
             rows.push(serde_json::json!({"case":format!("case-{index}"),"address":address,"public_key":public_key}));
         }
         let folder = root.join("case-3");
@@ -1322,6 +1323,7 @@ mod tests {
         storage::write_bytes(&encrypted, &storage::read_bytes(&generated).unwrap(), false).unwrap();
         export_native(&encrypted, password, &folder.join("wallet.json")).unwrap();
         export_native(&encrypted, password, &folder.join("wart-dapp.db")).unwrap();
+        export_native(&encrypted, password, &folder.join("wart-dapp-repeat.db")).unwrap();
         let store: Envelope = storage::read_json(&encrypted).unwrap();
         rows.push(serde_json::json!({"case":"case-3","address":address,"public_key":store.metadata.public_key}));
         storage::write_json(

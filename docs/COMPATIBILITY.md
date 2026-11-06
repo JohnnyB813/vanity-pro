@@ -1,6 +1,6 @@
 # Hardware compatibility
 
-## Standard 0.4.1 builds
+## Standard 0.4.2 builds
 
 The standard downloads target Windows x64 desktop and Windows/Linux x64 CLI use.
 Selection uses available instructions, device limits, and cryptographic startup checks.

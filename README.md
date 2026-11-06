@@ -1,4 +1,4 @@
-# Vanity Pro 0.4.1
+# Vanity Pro 0.4.2
 
 Vanity Pro generates vanity wallet addresses without a network connection.
 It supports 18 mainnet networks and 21 address profiles.
@@ -216,7 +216,7 @@ are written to `artifacts/releases/`. The [build guide](docs/BUILD.md) explains
 archive verification. Wallets, sessions, generated reports, and local build tools
 are excluded from the source inventory and Git commit.
 
-Pushing a version tag matching `Cargo.toml`, such as `v0.4.1`, runs the complete
+Pushing a version tag matching `Cargo.toml`, such as `v0.4.2`, runs the complete
 checks and builds all three binary packages. After every job succeeds, Actions
 creates a **draft GitHub release** with the ZIPs, SHA256 sidecars, and usage notes.
 Review that draft and select **Publish release** to make it available to users.

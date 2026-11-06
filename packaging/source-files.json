@@ -88,6 +88,9 @@
       "path": "docs/OPTIMIZATIONS.md"
     },
     {
+      "path": "docs/RELEASE-v0.4.2.md"
+    },
+    {
       "path": "docs/SECURITY-v0.4.md"
     },
     {
@@ -422,17 +425,17 @@
     {
       "path": "packaging/dependencies-linux.json",
       "kind": "public-fixture",
-      "sha256": "c9ddd8e7537eaea7934cd5dd56ee3acf357799ccf559116b559d6ca2c377531e"
+      "sha256": "f4dd26e959e0fa53defaee608577d9b5de237652ce00b92fe774dfcb075e7f49"
     },
     {
       "path": "packaging/dependencies-windows-cli.json",
       "kind": "public-fixture",
-      "sha256": "5a90f5ddaa019b49c927112ff906ae44e6ef1a1c37088e2a86581d4e22109bd6"
+      "sha256": "bcf94033aba46ba2eb8becd448f33c2af004ba5e1ff2a2fcc39c3adb3b92fc8e"
     },
     {
       "path": "packaging/dependencies-windows.json",
       "kind": "public-fixture",
-      "sha256": "f90950fc238bcccd94741828f1af32bfd4f1bd1aeafa387f8e44436a2305bee0"
+      "sha256": "8b0218015b83816f1001436e682a55ac9ee23a30a2ed49910358c9aea3a347b0"
     },
     {
       "path": "packaging/release-files.json"
@@ -759,6 +762,20 @@
     },
     {
       "path": "tests/warthog.rs"
+    },
+    {
+      "path": "docs/DEPENDENCY-AUDIT.md"
+    },
+    {
+      "path": "packaging/public-arithmetic-audit.json",
+      "kind": "public-fixture",
+      "sha256": "096152582d1f3c81e6b76406baa11740bc48e64d7f4e1a68bc80549e62c764c3"
+    },
+    {
+      "path": "scripts/audit_dependencies.py"
+    },
+    {
+      "path": "tests/test_audit_dependencies.py"
     }
   ]
 }

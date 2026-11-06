@@ -6,7 +6,7 @@ The NVIDIA target covers RTX 30 (Ampere), RTX 40 (Ada), and RTX 50 (Blackwell), 
 
 AMD and Intel x86-64 CPUs use the instructions enabled by both the processor and operating system. Existing SSE2/AVX2 hashing and public affine batching retain portable scalar/library alternatives. Release binaries do not require AVX2 globally. CPU and GPU searches remain separate; an explicit thread budget remains authoritative. Intel hybrid CPUs are measured with the selected worker budget, without an affinity policy.
 
-## Standard 0.4.1 scope
+## Standard 0.4.2 scope
 
 The standard build retains bounded secp256k1 calibration and portable CPU/OpenCL fallbacks.
 Ed25519 has one standard SigningKey implementation, so it does not start a tuning worker or claim a calibrated cache.

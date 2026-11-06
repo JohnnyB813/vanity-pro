@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "advisory": "RUSTSEC-2026-0387",
+  "reviewed_revision": "18edd28ac0cee7d18b8d084c150548d76649234f",
+  "reviewed_on": "2026-11-06",
+  "rationale": "Only public point/offset arithmetic reaches k256. Private operations use libsecp256k1 or ed25519-dalek. Re-review any changed boundary.",
+  "dependency_graph": {
+    "crypto-bigint": {
+      "version": "0.5.5",
+      "parents": [
+        "elliptic-curve"
+      ]
+    },
+    "elliptic-curve": {
+      "version": "0.13.8",
+      "parents": [
+        "ecdsa",
+        "k256"
+      ]
+    },
+    "ecdsa": {
+      "version": "0.16.9",
+      "parents": [
+        "k256"
+      ]
+    },
+    "k256": {
+      "version": "0.13.4",
+      "parents": [
+        "vanity-pro"
+      ]
+    }
+  },
+  "reviewed_files_sha256": {
+    "src/backend/public_batch.rs": "eee9bd083afdfd8ebb26f65ff509151c4b7febcbcb1d228c9d1c7a2a22b3aa8c",
+    "src/backend/cpu.rs": "65ce7d852cc323ecaaf2c5857493ce9c667c2f7c1556e4cdbe6e3fdb5798f47c",
+    "src/backend/mod.rs": "3e32193fd635f04ee1434d2e2dd09052a9f468a337fc03bef23a824a3c53bdaf",
+    "src/crypto.rs": "ff61388dcfc74ef2e0ac02ef8c210ee9c7655664cefdef507f3c8b0afc849ab2",
+    "src/key_manager.rs": "5e8eeada1cce20d1f15c507b06284a312672988b55aeb742a0c8def1526c08ef",
+    "src/key_manager/multichain.rs": "0e5f955f992932865468a8b9bded5191f5132b0f7989f1ccd9e3f9a8a114ce9a",
+    "src/key_manager/ed_batch.rs": "2efa55132a4bf98deec84a699298f451f53153332dd6605646d7511b14d89673",
+    "src/key_manager/probability.rs": "3ae639ba07029dca62647ffc84326ebd89a4e66214af26fae1b079e920e761c3",
+    "src/key_manager/warthog_dapp.rs": "792a78e0f02c968c40d095d5c63abe3d87a61360b83d96b401160e897ebc55b2",
+    "src/model.rs": "e4c2481a03fb28b0598859e2d346dc98b63dee401380e8f8caac51b0ffa24ccd",
+    "src/lib.rs": "e8045a0ef90e67f8924da5ad0acb8c96085198b8575a47497630445dd5facccd"
+  }
+}
