@@ -2,7 +2,7 @@
 
 ## Standard and research builds
 
-Version 0.4.1 standard builds omit research commands, custom Ed25519 tables, and GPU stage probes.
+Version 0.4.2 standard builds omit research commands, custom Ed25519 tables, and GPU stage probes.
 Use `--features developer-tools` only for research and extended qualification.
 Keep a separate `--target-dir target/developer` so research binaries cannot replace release downloads.
 The source digest is made at build time; full Rust/Cargo files are not embedded in the application.
@@ -100,18 +100,23 @@ avoiding a second build with a different dependency feature set.
 Superseded branch runs are cancelled. A `v*` tag or manual workflow run builds
 the full release-profile executables and triggers platform artifact packaging.
 Version tags also create an unpublished draft release after all checks pass.
+Both platform jobs also generate synthetic Warthog exports and verify their
+import, unlock, signing, tamper rejection, and merge behavior using the pinned
+Wart Dapp reference described in [WARTHOG.md](WARTHOG.md#qualification-and-reproduction).
 These checks do not claim cross-vendor GPU validation. Build outputs/checksums support repeatable provenance;
 bit-for-bit reproducibility across different host toolchains is not claimed.
 
 ## GitHub releases
+
+The [0.4.2 candidate record](RELEASE-v0.4.2.md) describes this patch and its local verification.
 
 Set the package version in `Cargo.toml` and update `Cargo.lock`, the README, and
 versioned documentation as needed. Commit and push the reviewed changes first.
 Then tag that commit with exactly `v` followed by the Cargo package version:
 
 ```sh
-git tag -a v0.4.1 -m "Vanity Pro 0.4.1"
-git push origin v0.4.1
+git tag -a v0.4.2 -m "Vanity Pro 0.4.2"
+git push origin v0.4.2
 ```
 
 Use the new version for subsequent releases. Actions rejects a version tag that
@@ -144,5 +149,5 @@ To independently check all downloaded assets from the matching trusted checkout,
 put only the three ZIPs and three sidecars in one directory and run:
 
 ```sh
-python scripts/release_draft.py --tag v0.4.1 --assets path/to/downloads --verify-only
+python scripts/release_draft.py --tag v0.4.2 --assets path/to/downloads --verify-only
 ```

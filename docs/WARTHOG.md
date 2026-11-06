@@ -105,10 +105,26 @@ The ignored library test `write_warthog_interop_fixtures` writes test-only expor
 to an explicitly supplied `VANITY_WARTHOG_FIXTURES` directory. Its fixed password
 is public test data. Never use its keys for funds. Synthetic private exports and
 raw generated evidence are excluded from both source and release archives.
-The same fixture writer now includes `wart-dapp.db` in each case. Run
-`scripts/validate_wart_dapp_export.py --dapp-root /reference/JohnnyB813/wart-dapp
---fixtures /synthetic` with that checkout's Python environment to exercise its
-actual database merge and password unlock code.
+The fixture writer includes `wart-dapp.db` and a second, independently encrypted
+`wart-dapp-repeat.db` in each case. CI checks out the public
+[Wart Dapp reference](https://github.com/JohnnyB813/wart-dapp/tree/772f55d99d066988927d82cd787ab17be5e6c8c9)
+at that exact commit and installs its pinned runtime requirements on Windows and
+Linux. After the ordinary Rust tests, CI explicitly runs the fixture writer and
+the independent validator:
+
+```sh
+cargo test --profile ci --locked --lib key_manager::multichain::tests::write_warthog_interop_fixtures -- --ignored --exact
+python scripts/validate_wart_dapp_export.py --dapp-root /reference/JohnnyB813/wart-dapp --fixtures /synthetic
+```
+
+Set `VANITY_WARTHOG_FIXTURES` to a new absolute `/synthetic` directory first. On
+Linux, add `--no-default-features` to the Cargo command. Use the reference
+checkout's Python environment for the validator. Its actual database importer and
+unlock code must recover all eight exports with the original address, compressed
+public key, and private key. The recovered keys sign an offline test message.
+Wrong passwords and modified tokens must fail. Repeated exports must have fresh
+salts and IVs; importing them must preserve an existing wallet and the other
+wallets in the database. No node connection or transaction broadcast occurs.
 
 ## Measured results and coverage
 

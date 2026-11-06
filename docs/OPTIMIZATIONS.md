@@ -1,4 +1,4 @@
-# Standard 0.4.1 and research scope
+# Standard 0.4.2 and research scope
 
 The detailed experiments below are retained in the source archive. Manual kernel controls, custom Ed25519 radix tables, the extended GPU tuner, and stage profiling require a build with `--features developer-tools`. They are absent from standard downloads. Normal searches retain automatic bounded secp256k1 selection, portable fallbacks, mandatory correctness checks, and standard Ed25519 SigningKey microbatches. Use the current README for production commands.
 

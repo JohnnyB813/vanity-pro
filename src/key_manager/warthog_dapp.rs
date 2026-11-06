@@ -49,11 +49,11 @@ fn hmac_sha256(key: &[u8], data: &[u8]) -> [u8; 32] {
         outer_pad[index] ^= byte;
     }
     let mut hash = Sha256::new();
-    hash.update(&*inner_pad);
+    hash.update(&inner_pad[..]);
     hash.update(data);
     let inner = Zeroizing::new(hash.finalize().to_vec());
     let mut hash = Sha256::new();
-    hash.update(&*outer_pad);
+    hash.update(&outer_pad[..]);
     hash.update(&*inner);
     hash.finalize().into()
 }
@@ -83,7 +83,7 @@ fn encrypt_key_with(
     token.push(0x80);
     token.extend_from_slice(&timestamp.to_be_bytes());
     token.extend_from_slice(iv);
-    for chunk in padded.chunks_exact(16) {
+    for chunk in padded.as_chunks::<16>().0 {
         let mut block = Zeroizing::new([0_u8; 16]);
         for i in 0..16 {
             block[i] = chunk[i] ^ previous[i];
@@ -114,7 +114,7 @@ pub(super) fn database(
     let private_hex = Zeroizing::new(hex::encode(scalar));
     let salt = Zeroizing::new(random::<16>()?);
     let token = encrypt_key(&private_hex, password, &salt)?;
-    let salt_text = Zeroizing::new(STANDARD.encode(&*salt));
+    let salt_text = Zeroizing::new(STANDARD.encode(&salt[..]));
     ensure!(
         token.len() == TOKEN_MARKER.len() && salt_text.len() == SALT_MARKER.len(),
         "Wart Dapp encrypted record length changed"
