@@ -9,6 +9,9 @@
   boundary keys, a finalized search result, independent recovery and signing,
   password/tamper rejection, fresh salts and IVs, and duplicate-safe database merges.
 - Refresh version-bound package policies without changing dependency versions.
+- Guard the single public-arithmetic dependency advisory exception with reviewed
+  source hashes, dependency edges, and feature checks. See
+  [the audit rationale](DEPENDENCY-AUDIT.md).
 
 Stored sessions, Vanity Pro encrypted wallets, split-key formats, and search
 implementations retain their existing contracts. See [Warthog import](WARTHOG.md)
@@ -16,7 +19,7 @@ for the encrypted database and plaintext Core JSON procedures.
 
 ## Local verification
 
-Recorded November 5, 2026 (America/New_York):
+Recorded November 5–6, 2026 (America/New_York):
 
 - Rust 1.99.0 formatting and strict Clippy passed for Windows desktop, Windows
   CLI without GUI dependencies, and developer builds. Linux default and developer
@@ -24,7 +27,7 @@ Recorded November 5, 2026 (America/New_York):
 - Both Windows Rust suites passed with `PROPTEST_CASES=10000`. Both Linux CPU
   suites passed in the existing pinned native glibc container, using cross-built
   GNU x64 test executables. Hardware-only ignored tests remain separate gates.
-- All 43 Python regressions passed normally and under `python -O` on Windows.
+- All 50 Python regressions passed normally and under `python -O` on Windows.
 - The pinned Wart Dapp importer recovered and signed with all eight synthetic
   exports. Wrong passwords and modified encrypted tokens were rejected; repeated
   imports preserved existing wallets and repeated exports used fresh salts and IVs.

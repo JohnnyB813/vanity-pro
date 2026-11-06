@@ -762,6 +762,20 @@
     },
     {
       "path": "tests/warthog.rs"
+    },
+    {
+      "path": "docs/DEPENDENCY-AUDIT.md"
+    },
+    {
+      "path": "packaging/public-arithmetic-audit.json",
+      "kind": "public-fixture",
+      "sha256": "dcff461fe35fdeddf92f5b8d36bd59b043467cf24fbf6ce85db0d0a36b25b5b4"
+    },
+    {
+      "path": "scripts/audit_dependencies.py"
+    },
+    {
+      "path": "tests/test_audit_dependencies.py"
     }
   ]
 }

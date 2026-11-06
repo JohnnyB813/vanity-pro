@@ -135,6 +135,8 @@ jobs:
   dependencies:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: 1.99.0
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -149,7 +151,8 @@ jobs:
       - name: Install cargo-audit on a cache miss
         if: steps.audit-cache.outputs.cache-hit != 'true'
         run: cargo +1.99.0 install cargo-audit --version 0.22.2 --locked
-      - run: cargo +1.99.0 audit
+      - name: Audit dependencies with the reviewed public-arithmetic boundary
+        run: python scripts/audit_dependencies.py
   release:
     name: Create verified draft release
     needs: [test, dependencies]

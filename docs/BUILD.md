@@ -103,6 +103,8 @@ Version tags also create an unpublished draft release after all checks pass.
 Both platform jobs also generate synthetic Warthog exports and verify their
 import, unlock, signing, tamper rejection, and merge behavior using the pinned
 Wart Dapp reference described in [WARTHOG.md](WARTHOG.md#qualification-and-reproduction).
+The dependency job uses `python scripts/audit_dependencies.py`; its one guarded
+public-arithmetic exception is explained in [DEPENDENCY-AUDIT.md](DEPENDENCY-AUDIT.md).
 These checks do not claim cross-vendor GPU validation. Build outputs/checksums support repeatable provenance;
 bit-for-bit reproducibility across different host toolchains is not claimed.
 
