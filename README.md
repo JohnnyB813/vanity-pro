@@ -193,8 +193,9 @@ python -m unittest discover -s tests -p "test_*.py"
 ```
 
 On Linux, add `--no-default-features` to the Clippy and test commands.
-The [GitHub Actions workflow](.github/workflows/ci.yml) also checks the research
-feature separately and runs a dependency audit on Windows/Linux source changes.
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs on pull requests,
+pushes to `main`, and `v*` release tags. It checks the research feature separately
+on release tags and manual runs, and runs a dependency audit on every CI run.
 Hardware validation and its limits are described in [COMPATIBILITY](docs/COMPATIBILITY.md).
 
 Create a source ZIP from the explicit source inventory:

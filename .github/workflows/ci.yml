@@ -2,6 +2,10 @@ name: Build, test and package
 
 on:
   push:
+    branches:
+      - main
+    tags:
+      - 'v*'
   pull_request:
   workflow_dispatch:
 
@@ -86,8 +90,10 @@ jobs:
         if: matrix.platform == 'windows'
         run: python scripts/smoke_cli.py --binary target/ci/vanity.exe
       - name: Check research feature separately
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         run: cargo clippy --all-targets --locked ${{ matrix.cargo_flags }} --features developer-tools -- -D warnings
       - name: Test research feature separately
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         run: cargo test --profile ci --locked ${{ matrix.cargo_flags }} --features developer-tools
       - run: python -m unittest discover -s tests -p "test_*.py"
       - run: python -O -m unittest discover -s tests -p "test_*.py"
