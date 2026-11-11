@@ -17,17 +17,34 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
+  scope:
+    name: Select CI work
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.scope.outputs.code }}
+      full: ${{ steps.scope.outputs.full }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test CI selection policy
+        run: python .github/test_ci_scope.py
+      - name: Select checks from the changed files
+        id: scope
+        env:
+          CI_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CI_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python .github/ci_scope.py
+
   test:
+    needs: scope
+    if: needs.scope.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            platform: windows
-            cargo_flags: ""
-          - os: ubuntu-24.04
-            platform: linux
-            cargo_flags: --no-default-features
+        include: ${{ fromJSON(needs.scope.outputs.full == 'true' && '[{"os":"windows-latest","platform":"windows","cargo_flags":""},{"os":"ubuntu-24.04","platform":"linux","cargo_flags":"--no-default-features"}]' || '[{"os":"ubuntu-24.04","platform":"linux","cargo_flags":"--no-default-features"}]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
@@ -126,6 +143,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         with:
           name: vanity-${{ matrix.platform }}-x64
+          retention-days: ${{ startsWith(github.ref, 'refs/tags/') && 90 || 3 }}
           path: artifacts/releases/*.zip*
           if-no-files-found: error
       - name: Save Rust dependencies even if a later test fails
@@ -139,6 +157,8 @@ jobs:
             target/ci
           key: ${{ steps.rust-cache.outputs.cache-primary-key }}
   dependencies:
+    needs: scope
+    if: needs.scope.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
